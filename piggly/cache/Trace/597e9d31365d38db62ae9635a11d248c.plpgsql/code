@@ -1,0 +1,71 @@
+DECLARE
+    have    ALIAS FOR $1;
+    want    ALIAS FOR $2;
+    extras  TEXT[]  := '{}';
+    missing TEXT[]  := '{}';
+    res     BOOLEAN := TRUE;
+    msg     TEXT    := '';
+    rec     RECORD;
+BEGIN
+    perform public.piggly_branch($PIGGLY$0e05210ba0d7892d$PIGGLY$);
+    BEGIN
+        -- Find extra records.
+        perform public.piggly_branch($PIGGLY$955f01bea139eb80$PIGGLY$);
+        FOR rec in EXECUTE 'SELECT * FROM ' || have || ' EXCEPT ' || $4
+                        || 'SELECT * FROM ' || want LOOP
+            perform public.piggly_cond($PIGGLY$86e863c6033f01bc$PIGGLY$, true);
+            perform public.piggly_branch($PIGGLY$4b27fd12e35e55bf$PIGGLY$);
+            extras := extras || rec::text;
+        
+            perform public.piggly_signal($PIGGLY$86e863c6033f01bc$PIGGLY$, $PIGGLY$@$PIGGLY$);
+        END LOOP;
+perform public.piggly_cond($PIGGLY$86e863c6033f01bc$PIGGLY$, false);
+
+        -- Find missing records.
+        FOR rec in EXECUTE 'SELECT * FROM ' || want || ' EXCEPT ' || $4
+                        || 'SELECT * FROM ' || have LOOP
+            perform public.piggly_cond($PIGGLY$7feb51c6b60bad3f$PIGGLY$, true);
+            perform public.piggly_branch($PIGGLY$20068a29b060502c$PIGGLY$);
+            missing := missing || rec::text;
+        
+            perform public.piggly_signal($PIGGLY$7feb51c6b60bad3f$PIGGLY$, $PIGGLY$@$PIGGLY$);
+        END LOOP;
+perform public.piggly_cond($PIGGLY$7feb51c6b60bad3f$PIGGLY$, false);
+
+        -- Drop the temporary tables.
+        EXECUTE 'DROP TABLE ' || have;
+        EXECUTE 'DROP TABLE ' || want;
+    EXCEPTION WHEN syntax_error OR datatype_mismatch THEN
+        perform public.piggly_branch($PIGGLY$da08c22c1f85fe06$PIGGLY$);
+        msg := E'\n' || diag(
+            E'    Columns differ between queries:\n'
+            || '        have: (' || _temptypes(have) || E')\n'
+            || '        want: (' || _temptypes(want) || ')'
+        );
+        EXECUTE 'DROP TABLE ' || have;
+        EXECUTE 'DROP TABLE ' || want;
+        perform public.piggly_branch($PIGGLY$db8f4c76de46fcee$PIGGLY$);RETURN ok(FALSE, $3) || msg;
+    END;
+
+    -- What extra records do we have?
+    IF public.piggly_cond($PIGGLY$db76652de4f819c2$PIGGLY$, (extras[1] IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$28c4f160e581734e$PIGGLY$);
+        res := FALSE;
+        msg := E'\n' || diag(
+            E'    Extra records:\n        '
+            ||  array_to_string( extras, E'\n        ' )
+        );
+    END IF;
+
+    -- What missing records do we have?
+    IF public.piggly_cond($PIGGLY$45f0a095f827031e$PIGGLY$, (missing[1] IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$70c7dac078ffb752$PIGGLY$);
+        res := FALSE;
+        msg := msg || E'\n' || diag(
+            E'    Missing records:\n        '
+            ||  array_to_string( missing, E'\n        ' )
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$a77b9710eaac7262$PIGGLY$);RETURN ok(res, $3) || msg;
+END;

@@ -1,0 +1,12 @@
+BEGIN
+   perform public.piggly_branch($PIGGLY$8fc361ea783b1a63$PIGGLY$);
+   IF public.piggly_cond($PIGGLY$3189a7a479831d5d$PIGGLY$, (_is_schema($1))) THEN
+       -- ( schema, table, index )
+       perform public.piggly_branch($PIGGLY$e5372cb6f493e79d$PIGGLY$);
+       perform public.piggly_branch($PIGGLY$995c627f59c5b299$PIGGLY$);RETURN ok( _have_index( $1, $2, $3 ), 'Index ' || quote_ident($3) || ' should exist' );
+   ELSE
+       -- ( table, index, column/expression )
+       perform public.piggly_branch($PIGGLY$0ccc1eb21810bf3a$PIGGLY$);
+       perform public.piggly_branch($PIGGLY$471b2cad6b3caa5a$PIGGLY$);RETURN has_index( $1, $2, $3, 'Index ' || quote_ident($2) || ' should exist' );
+   END IF;
+END;

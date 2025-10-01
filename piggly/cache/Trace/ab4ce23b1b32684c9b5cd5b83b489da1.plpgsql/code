@@ -1,0 +1,29 @@
+DECLARE
+    extras  TEXT[]  := '{}';
+    res     BOOLEAN := TRUE;
+    msg     TEXT    := '';
+    rec     RECORD;
+BEGIN
+    -- Find extra records.
+    perform public.piggly_branch($PIGGLY$d5cac0e9117dde1c$PIGGLY$);
+    FOR rec in EXECUTE _query($1) LOOP
+        perform public.piggly_cond($PIGGLY$b3d9a3136ccce244$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$b64ce5b3c766784e$PIGGLY$);
+        extras := extras || rec::text;
+    
+        perform public.piggly_signal($PIGGLY$b3d9a3136ccce244$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$b3d9a3136ccce244$PIGGLY$, false);
+
+    -- What extra records do we have?
+    IF public.piggly_cond($PIGGLY$b79410cef914dd21$PIGGLY$, (extras[1] IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$c66c3cc230ec8ce9$PIGGLY$);
+        res := FALSE;
+        msg := E'\n' || diag(
+            E'    Unexpected records:\n        '
+            ||  array_to_string( extras, E'\n        ' )
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$ad9f5ee17367d409$PIGGLY$);RETURN ok(res, $2) || msg;
+END;

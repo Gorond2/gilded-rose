@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner('S'::char, $1);
+BEGIN
+    -- Make sure the sequence exists.
+    perform public.piggly_branch($PIGGLY$cb1e646900c2affd$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$56e0bc7c74b317ba$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$308a22400a631b00$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$3e371d1ab0e6d87f$PIGGLY$);RETURN ok(FALSE, $3) || E'\n' || diag(
+            E'    Sequence ' || quote_ident($1) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$686a09b782a4db28$PIGGLY$);RETURN is(owner, $2, $3);
+END;

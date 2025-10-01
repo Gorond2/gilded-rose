@@ -1,0 +1,27 @@
+DECLARE
+    extra text[];
+BEGIN
+    perform public.piggly_branch($PIGGLY$fb94206ec5092472$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$5dec0969168ae9a4$PIGGLY$, (NOT _has_role($1))) THEN
+        perform public.piggly_branch($PIGGLY$0e9e72aa4dd8e339$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$21b4b90bb0df5c3e$PIGGLY$);RETURN fail( $3 ) || E'\n' || diag (
+            '    Role ' || quote_ident($1) || ' does not exist'
+        );
+    END IF;
+
+    SELECT ARRAY(
+        SELECT quote_ident($2[i])
+          FROM generate_series(1, array_upper($2, 1)) s(i)
+          LEFT JOIN pg_catalog.pg_roles r ON rolname = $2[i]
+         WHERE r.oid = ANY ( _grolist($1) )
+         ORDER BY s.i
+    ) INTO extra;
+    IF public.piggly_cond($PIGGLY$199503f882d712ee$PIGGLY$, (extra[1] IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$7defad33b2165be6$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$c2bd34e549a606ff$PIGGLY$);RETURN ok( true, $3 );
+    END IF;
+    perform public.piggly_branch($PIGGLY$f3c0dc0d939e144e$PIGGLY$);RETURN ok( false, $3 ) || E'\n' || diag(
+        '    Members, who should not be in ' || quote_ident($1) || E' role:\n        ' ||
+        array_to_string( extra, E'\n        ')
+    );
+END;

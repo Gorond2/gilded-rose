@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_lang_privs( $2, quote_ident($1) );
+BEGIN
+    perform public.piggly_branch($PIGGLY$23240898fcc7cd4d$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$53950b8abdad9d52$PIGGLY$, (grants[1] = 'undefined_language')) THEN
+        perform public.piggly_branch($PIGGLY$bd89cda191f667a8$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$8f83c7334ac83ac0$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Language ' || quote_ident($1) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$761aea4fa67e57a6$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$db4aac93057acaf2$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$3c31cb40a3f0714f$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$8f228874b6e52d47$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

@@ -1,0 +1,45 @@
+DECLARE
+    curr_test ALIAS FOR $1;
+    exp_tests INTEGER := $2;
+    num_faild ALIAS FOR $3;
+    plural    CHAR;
+    raise_ex  ALIAS FOR $4;
+BEGIN
+    perform public.piggly_branch($PIGGLY$ab38d020a226e81a$PIGGLY$);
+    plural    := CASE exp_tests WHEN 1 THEN '' ELSE 's' END;
+
+    IF public.piggly_cond($PIGGLY$de73cd76d5408c3b$PIGGLY$, (curr_test IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$3822f1bc7ea0ead0$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$e69140fa5e4b9043$PIGGLY$);RAISE EXCEPTION '# No tests run!';
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$94e795fd090e9cba$PIGGLY$, (exp_tests = 0 OR exp_tests IS NULL)) THEN
+         -- No plan. Output one now.
+        perform public.piggly_branch($PIGGLY$299d1697ce78e694$PIGGLY$);
+        exp_tests = curr_test;
+        perform public.piggly_branch($PIGGLY$c49a27ea84e0839b$PIGGLY$);RETURN NEXT '1..' || exp_tests;
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$59094356e1606965$PIGGLY$, (curr_test <> exp_tests)) THEN
+        perform public.piggly_branch($PIGGLY$106cf0eb1d8700bc$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$9e02308b8d999410$PIGGLY$);RETURN NEXT diag(
+            'Looks like you planned ' || exp_tests || ' test' ||
+            plural || ' but ran ' || curr_test
+        );
+    ELSIF public.piggly_cond($PIGGLY$124cc3562ffa7390$PIGGLY$, (num_faild > 0)) THEN
+        perform public.piggly_branch($PIGGLY$8901caae1cfa99d1$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$d49959192fdb6e9a$PIGGLY$, (raise_ex)) THEN
+            perform public.piggly_branch($PIGGLY$0009b563b80b543c$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$97e51ff28f7d004f$PIGGLY$);RAISE EXCEPTION  '% test% failed of %', num_faild, CASE num_faild WHEN 1 THEN '' ELSE 's' END, exp_tests;
+        END IF;
+        perform public.piggly_branch($PIGGLY$a48ca6f2e3ea1444$PIGGLY$);RETURN NEXT diag(
+            'Looks like you failed ' || num_faild || ' test' ||
+            CASE num_faild WHEN 1 THEN '' ELSE 's' END
+            || ' of ' || exp_tests
+        );
+    ELSE
+
+    perform public.piggly_branch($PIGGLY$c8adfd639b54dfd6$PIGGLY$);
+    END IF;
+    perform public.piggly_branch($PIGGLY$fd1e91a00a682160$PIGGLY$);RETURN;
+END;

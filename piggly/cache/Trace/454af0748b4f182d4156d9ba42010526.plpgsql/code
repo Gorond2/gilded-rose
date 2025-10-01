@@ -1,0 +1,13 @@
+DECLARE
+    actual_type TEXT := _get_dtype($1);
+BEGIN
+    perform public.piggly_branch($PIGGLY$4d77a335126f9652$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$b562add1a2e27816$PIGGLY$, (actual_type IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$7f23a4f15c983655$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$398d4a04e21e9895$PIGGLY$);RETURN fail( $3 ) || E'\n' || diag (
+            '   Domain ' ||  $1 || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$24b9c80524cb9ff9$PIGGLY$);RETURN isnt( actual_type, _typename($2), $3 );
+END;

@@ -1,0 +1,8 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$c5f38206c4355802$PIGGLY$);
+    CREATE TEMP TABLE _____coltmp___ AS
+    SELECT $1[i]
+    FROM generate_series(array_lower($1, 1), array_upper($1, 1)) s(i);
+    EXECUTE 'ALTER TABLE _____coltmp___ RENAME TO ' || $2;
+    perform public.piggly_branch($PIGGLY$495d3afd847ad016$PIGGLY$);return $2;
+END;

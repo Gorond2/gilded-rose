@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner('m'::char, $1, $2);
+BEGIN
+    -- Make sure the materialized view exists.
+    perform public.piggly_branch($PIGGLY$28ac28068e116e14$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$6ca5e4610c3fb3f6$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$9e17cebf4e1c3ce8$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$c82192bcc6b5a282$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            E'    Materialized view ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$55eae04c4de80a34$PIGGLY$);RETURN is(owner, $3, $4);
+END;

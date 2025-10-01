@@ -1,0 +1,32 @@
+DECLARE
+    privs  TEXT[] := ARRAY['INSERT', 'REFERENCES', 'SELECT', 'UPDATE'];
+    grants TEXT[] := '{}';
+BEGIN
+    perform public.piggly_branch($PIGGLY$f53ecd2fcb3adde6$PIGGLY$);
+    FOR i IN 1..array_upper(privs, 1) LOOP
+        perform public.piggly_cond($PIGGLY$fa1f71d4b6969861$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$8695cdfb09969d4e$PIGGLY$);
+        BEGIN
+            perform public.piggly_branch($PIGGLY$a0b9582f9afc4166$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$b6b1f6d6335265c3$PIGGLY$, (pg_catalog.has_any_column_privilege($1, $2, privs[i]))) THEN
+                perform public.piggly_branch($PIGGLY$97f530a1282bc673$PIGGLY$);
+                grants := grants || privs[i];
+            END IF;
+        EXCEPTION WHEN undefined_table THEN
+            -- Not a valid table name.
+            perform public.piggly_branch($PIGGLY$7fa647a5cd8db5ae$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$de71f4ad54d7458e$PIGGLY$);RETURN '{undefined_table}';
+        WHEN undefined_object THEN
+            -- Not a valid role.
+            perform public.piggly_branch($PIGGLY$2cfbb5c39e4a14f5$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$9f9bf15ea142105b$PIGGLY$);RETURN '{undefined_role}';
+        WHEN invalid_parameter_value THEN
+            -- Not a valid permission on this version of PostgreSQL; ignore;
+        perform public.piggly_branch($PIGGLY$87157cc45ee393a7$PIGGLY$);
+        END;
+    
+        perform public.piggly_signal($PIGGLY$fa1f71d4b6969861$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$fa1f71d4b6969861$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$8ea6170fc7d52078$PIGGLY$);RETURN grants;
+END;

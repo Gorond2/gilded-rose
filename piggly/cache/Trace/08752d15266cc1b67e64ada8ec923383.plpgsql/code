@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_func_privs($2, $1);
+BEGIN
+    perform public.piggly_branch($PIGGLY$74e57e1aa5690751$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$5b5005d155a7846f$PIGGLY$, (grants[1] = 'undefined_function')) THEN
+        perform public.piggly_branch($PIGGLY$2f0213bb6f83c43f$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$dac8e7c5a2c618e1$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Function ' || $1 || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$fbc927f8f3d1beac$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$8f6f279a395ef535$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$7f2a97946b196481$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$992af5350e762f51$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner('f'::char, $1);
+BEGIN
+    -- Make sure the table exists.
+    perform public.piggly_branch($PIGGLY$fee6d08a904f1ffd$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$9f86bd55f2748b34$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$42d4c545f71ce3b7$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$7340ceafce77fd9d$PIGGLY$);RETURN ok(FALSE, $3) || E'\n' || diag(
+            E'    Foreign table ' || quote_ident($1) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$dd5ddbc0634f905b$PIGGLY$);RETURN is(owner, $2, $3);
+END;

@@ -1,0 +1,6 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$c49559aea53bf821$PIGGLY$);
+    EXECUTE 'UPDATE __tcache__ SET value = ' || $2
+        || ' WHERE id = ' || $1;
+    perform public.piggly_branch($PIGGLY$17a241e0d289cf81$PIGGLY$);RETURN $2;
+END;

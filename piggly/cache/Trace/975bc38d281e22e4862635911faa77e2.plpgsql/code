@@ -1,0 +1,18 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$4f1734ce41a3aea8$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$f24004b859b4f26f$PIGGLY$, (pg_catalog.has_language_privilege($1, $2, 'USAGE'))) THEN
+        perform public.piggly_branch($PIGGLY$8d92a851fa0567cf$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$37c9b7a1f94f221f$PIGGLY$);RETURN '{USAGE}';
+    ELSE
+        perform public.piggly_branch($PIGGLY$0c31f8994250f25d$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$94f4d861f6d06e93$PIGGLY$);RETURN '{}';
+    END IF;
+EXCEPTION WHEN undefined_object THEN
+    -- Same error code for unknown user or language. So figure out which.
+    perform public.piggly_branch($PIGGLY$da5b8ea3ce2e7a2e$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$cce03bf8d8354d75$PIGGLY$);RETURN CASE WHEN SQLERRM LIKE '%' || $1 || '%' THEN
+        '{undefined_role}'
+    ELSE
+        '{undefined_language}'
+    END;
+END;

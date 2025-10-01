@@ -1,0 +1,26 @@
+DECLARE
+    tap    text;
+    lbound int := array_lower($1, 1);
+BEGIN
+    perform public.piggly_branch($PIGGLY$3f7de5d740a1d243$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$7f8ea14423ead6fe$PIGGLY$, (lbound IS NULL)) THEN perform public.piggly_branch($PIGGLY$4a80d1b662f90985$PIGGLY$);perform public.piggly_branch($PIGGLY$aefd283082bb4033$PIGGLY$);RETURN; END IF;
+    FOR i IN lbound..array_upper($1, 1) LOOP
+        -- Send the name of the function to diag if warranted.
+        perform public.piggly_cond($PIGGLY$392772603f408176$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$868ae3cf63313092$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$dd22c5299ea287f2$PIGGLY$, ($2)) THEN perform public.piggly_branch($PIGGLY$63c00f649963b640$PIGGLY$);perform public.piggly_branch($PIGGLY$2cae932d5e13baad$PIGGLY$);RETURN NEXT diag( $1[i] || '()' ); END IF;
+        -- Execute the tap function and return its results.
+        FOR tap IN EXECUTE 'SELECT * FROM ' || $1[i] || '()' LOOP
+            perform public.piggly_cond($PIGGLY$d5b74f2ca561afd7$PIGGLY$, true);
+            perform public.piggly_branch($PIGGLY$27ae889603f736ed$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$e82911f6f7a73cd3$PIGGLY$);RETURN NEXT tap;
+        
+            perform public.piggly_signal($PIGGLY$d5b74f2ca561afd7$PIGGLY$, $PIGGLY$@$PIGGLY$);
+        END LOOP;
+perform public.piggly_cond($PIGGLY$d5b74f2ca561afd7$PIGGLY$, false);
+    
+        perform public.piggly_signal($PIGGLY$392772603f408176$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$392772603f408176$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$36e171955bf3e7ec$PIGGLY$);RETURN;
+END;

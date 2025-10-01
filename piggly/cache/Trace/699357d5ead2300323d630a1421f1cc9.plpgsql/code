@@ -1,0 +1,8 @@
+DECLARE
+    typeof regtype := pg_typeof($1);
+BEGIN
+    perform public.piggly_branch($PIGGLY$e94ab41c78896d3a$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$758ed5ac3b677d89$PIGGLY$, (typeof = $2)) THEN perform public.piggly_branch($PIGGLY$2411ab563cc91961$PIGGLY$);perform public.piggly_branch($PIGGLY$735e568075eba09b$PIGGLY$);RETURN ok(true, $3 || ' isa ' || $2 ); END IF;
+    perform public.piggly_branch($PIGGLY$09671b9a6f85e29d$PIGGLY$);RETURN ok(false, $3 || ' isa ' || $2 ) || E'\n' ||
+        diag('    ' || $3 || ' isn''t a "' || $2 || '" it''s a "' || typeof || '"');
+END;

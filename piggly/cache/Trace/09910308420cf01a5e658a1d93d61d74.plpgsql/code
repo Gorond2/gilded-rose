@@ -1,0 +1,102 @@
+DECLARE
+    tnumb   INTEGER;
+    aok     BOOLEAN;
+    adescr  TEXT;
+    res     BOOLEAN;
+    descr   TEXT;
+    adiag   TEXT;
+    have    ALIAS FOR $1;
+    eok     ALIAS FOR $2;
+    name    ALIAS FOR $3;
+    edescr  ALIAS FOR $4;
+    ediag   ALIAS FOR $5;
+    matchit ALIAS FOR $6;
+BEGIN
+    -- What test was it that just ran?
+    perform public.piggly_branch($PIGGLY$93f5b4ef8d560cc8$PIGGLY$);
+    tnumb := currval('__tresults___numb_seq');
+
+    -- Fetch the results.
+    aok    := substring(have, 1, 2) = 'ok';
+    adescr := COALESCE(substring(have FROM  E'(?:not )?ok [[:digit:]]+ - ([^\n]+)'), '');
+
+    -- Now delete those results.
+    EXECUTE 'ALTER SEQUENCE __tresults___numb_seq RESTART WITH ' || tnumb;
+    IF public.piggly_cond($PIGGLY$f3dc2fcafb42cc92$PIGGLY$, (NOT aok)) THEN perform public.piggly_branch($PIGGLY$214412098f390135$PIGGLY$);PERFORM _set('failed', _get('failed') - 1); END IF;
+
+    -- Set up the description.
+    descr := coalesce( name || ' ', 'Test ' ) || 'should ';
+
+    -- So, did the test pass?
+    perform public.piggly_branch($PIGGLY$6cb7adc51001bc32$PIGGLY$);RETURN NEXT is(
+        aok,
+        eok,
+        descr || CASE eok WHEN true then 'pass' ELSE 'fail' END
+    );
+
+    -- Was the description as expected?
+    IF public.piggly_cond($PIGGLY$e4e6d0610cab1e4a$PIGGLY$, (edescr IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$ba1f5f488ca98d7e$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$f33d496412c1ddae$PIGGLY$);RETURN NEXT is(
+            adescr,
+            edescr,
+            descr || 'have the proper description'
+        );
+    END IF;
+
+    -- Were the diagnostics as expected?
+    IF public.piggly_cond($PIGGLY$1a610962500c3321$PIGGLY$, (ediag IS NOT NULL)) THEN
+        -- Remove ok and the test number.
+        perform public.piggly_branch($PIGGLY$dd89c0b8e3eebd7e$PIGGLY$);
+        adiag := substring(
+            have
+            FROM CASE WHEN aok THEN 4 ELSE 9 END + char_length(tnumb::text)
+        );
+
+        -- Remove the description, if there is one.
+        IF public.piggly_cond($PIGGLY$04994806bc5b1a6d$PIGGLY$, (adescr <> '')) THEN
+            perform public.piggly_branch($PIGGLY$557caf4e3a1d5928$PIGGLY$);
+            adiag := substring(
+                adiag FROM 1 + char_length( ' - ' || substr(diag( adescr ), 3) )
+            );
+        END IF;
+
+        IF public.piggly_cond($PIGGLY$9b6a883ae4ddbfe8$PIGGLY$, (NOT aok)) THEN
+            -- Remove failure message from ok().
+            perform public.piggly_branch($PIGGLY$ce1033489af11866$PIGGLY$);
+            adiag := substring(adiag FROM 1 + char_length(diag(
+                'Failed test ' || tnumb ||
+                CASE adescr WHEN '' THEN '' ELSE COALESCE(': "' || adescr || '"', '') END
+            )));
+        END IF;
+
+        IF public.piggly_cond($PIGGLY$0e69593bb1872a82$PIGGLY$, (ediag <> '')) THEN
+           -- Remove the space before the diagnostics.
+           perform public.piggly_branch($PIGGLY$8dadd756f93c3312$PIGGLY$);
+           adiag := substring(adiag FROM 2);
+        END IF;
+
+        -- Remove the #s.
+        adiag := replace( substring(adiag from 3), E'\n# ', E'\n' );
+
+        -- Now compare the diagnostics.
+        IF public.piggly_cond($PIGGLY$3d2b2ca7f95e9a60$PIGGLY$, (matchit)) THEN
+            perform public.piggly_branch($PIGGLY$6f771ae5196cdc29$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$29c6293b258ff3a1$PIGGLY$);RETURN NEXT matches(
+                adiag,
+                ediag,
+                descr || 'have the proper diagnostics'
+            );
+        ELSE
+            perform public.piggly_branch($PIGGLY$07e9723e02054245$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$5359bce07b846388$PIGGLY$);RETURN NEXT is(
+                adiag,
+                ediag,
+                descr || 'have the proper diagnostics'
+            );
+        END IF;
+    END IF;
+
+    -- And we're done
+    perform public.piggly_branch($PIGGLY$04bfac0964a1ce78$PIGGLY$);RETURN;
+END;

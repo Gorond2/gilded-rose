@@ -1,0 +1,49 @@
+DECLARE
+    have    TEXT    := _temptable( $1, '__taphave__' );
+    want    TEXT    := _temptable( $2, '__tapwant__' );
+    results TEXT[]  := '{}';
+    res     BOOLEAN := TRUE;
+    msg     TEXT    := '';
+    rec     RECORD;
+BEGIN
+    perform public.piggly_branch($PIGGLY$3f1b125d10afe7e2$PIGGLY$);
+    BEGIN
+        -- Find relevant records.
+        perform public.piggly_branch($PIGGLY$1a21a7f18e65bc65$PIGGLY$);
+        FOR rec in EXECUTE 'SELECT * FROM ' || want || ' ' || $4
+                       || ' SELECT * FROM ' || have LOOP
+            perform public.piggly_cond($PIGGLY$d1613d97d278a9f7$PIGGLY$, true);
+            perform public.piggly_branch($PIGGLY$d9f7a295c88f59a9$PIGGLY$);
+            results := results || rec::text;
+        
+            perform public.piggly_signal($PIGGLY$d1613d97d278a9f7$PIGGLY$, $PIGGLY$@$PIGGLY$);
+        END LOOP;
+perform public.piggly_cond($PIGGLY$d1613d97d278a9f7$PIGGLY$, false);
+
+        -- Drop the temporary tables.
+        EXECUTE 'DROP TABLE ' || have;
+        EXECUTE 'DROP TABLE ' || want;
+    EXCEPTION WHEN syntax_error OR datatype_mismatch THEN
+        perform public.piggly_branch($PIGGLY$f2b9d080e76101d2$PIGGLY$);
+        msg := E'\n' || diag(
+            E'    Columns differ between queries:\n'
+            || '        have: (' || _temptypes(have) || E')\n'
+            || '        want: (' || _temptypes(want) || ')'
+        );
+        EXECUTE 'DROP TABLE ' || have;
+        EXECUTE 'DROP TABLE ' || want;
+        perform public.piggly_branch($PIGGLY$b501be3f2f4268b9$PIGGLY$);RETURN ok(FALSE, $3) || msg;
+    END;
+
+    -- What records do we have?
+    IF public.piggly_cond($PIGGLY$a5ea6c178f045e8d$PIGGLY$, (results[1] IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$e7f001131bde5163$PIGGLY$);
+        res := FALSE;
+        msg := msg || E'\n' || diag(
+            '    ' || $5 || E' records:\n        '
+            ||  array_to_string( results, E'\n        ' )
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$d7c8617f84b4610e$PIGGLY$);RETURN ok(res, $3) || msg;
+END;

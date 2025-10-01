@@ -1,0 +1,4 @@
+BEGIN
+  perform public.piggly_branch($PIGGLY$981fb64477b3d996$PIGGLY$);
+  INSERT INTO item (name, sell_in, quality) VALUES (name, sell_in, quality);
+END;

@@ -1,0 +1,113 @@
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Code Coverage: public._docomp</title><meta charset="utf-8"/><link rel="stylesheet" type="text/css" href="piggly.css"/><script type="text/javascript" src="highlight.js"><!-- --></script></head><body><div class="header"><p class="summary">public._docomp</p><table class="summary sortable"><tr><th>Blocks</th><th>Loops</th><th>Branches</th><th>Block Coverage</th><th>Loop Coverage</th><th>Branch Coverage</th></tr><tr class="even"><td class="count">9</td><td class="count">2</td><td class="count">2</td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td></tr></table></div><div class="container"><div class="listing"><table><tr><td class="signature">&nbsp;</td><td class="signature"><span class='tK'>CREATE FUNCTION</span> <b><span class='tI'>public._docomp</span></b> ( <span class='tK'>IN</span> <span class='tD'>text</span>, <span class='tK'>IN</span> <span class='tD'>text</span>, <span class='tK'>IN</span> <span class='tD'>text</span>, <span class='tK'>IN</span> <span class='tD'>text</span> )
+<span class='tK'>RETURNS</span> <span class='tD'>text</span>
+  <span class='tK'>VOLATILE</span></td></tr><tr><td class="lines"><a href="#L1" id="L1">1</a>
+<a href="#L2" id="L2">2</a>
+<a href="#L3" id="L3">3</a>
+<a href="#L4" id="L4">4</a>
+<a href="#L5" id="L5">5</a>
+<a href="#L6" id="L6">6</a>
+<a href="#L7" id="L7">7</a>
+<a href="#L8" id="L8">8</a>
+<a href="#L9" id="L9">9</a>
+<a href="#L10" id="L10">10</a>
+<a href="#L11" id="L11">11</a>
+<a href="#L12" id="L12">12</a>
+<a href="#L13" id="L13">13</a>
+<a href="#L14" id="L14">14</a>
+<a href="#L15" id="L15">15</a>
+<a href="#L16" id="L16">16</a>
+<a href="#L17" id="L17">17</a>
+<a href="#L18" id="L18">18</a>
+<a href="#L19" id="L19">19</a>
+<a href="#L20" id="L20">20</a>
+<a href="#L21" id="L21">21</a>
+<a href="#L22" id="L22">22</a>
+<a href="#L23" id="L23">23</a>
+<a href="#L24" id="L24">24</a>
+<a href="#L25" id="L25">25</a>
+<a href="#L26" id="L26">26</a>
+<a href="#L27" id="L27">27</a>
+<a href="#L28" id="L28">28</a>
+<a href="#L29" id="L29">29</a>
+<a href="#L30" id="L30">30</a>
+<a href="#L31" id="L31">31</a>
+<a href="#L32" id="L32">32</a>
+<a href="#L33" id="L33">33</a>
+<a href="#L34" id="L34">34</a>
+<a href="#L35" id="L35">35</a>
+<a href="#L36" id="L36">36</a>
+<a href="#L37" id="L37">37</a>
+<a href="#L38" id="L38">38</a>
+<a href="#L39" id="L39">39</a>
+<a href="#L40" id="L40">40</a>
+<a href="#L41" id="L41">41</a>
+<a href="#L42" id="L42">42</a>
+<a href="#L43" id="L43">43</a>
+<a href="#L44" id="L44">44</a>
+<a href="#L45" id="L45">45</a>
+<a href="#L46" id="L46">46</a>
+<a href="#L47" id="L47">47</a>
+<a href="#L48" id="L48">48</a>
+<a href="#L49" id="L49">49</a>
+<a href="#L50" id="L50">50</a>
+<a href="#L51" id="L51">51</a>
+<a href="#L52" id="L52">52</a>
+<a href="#L53" id="L53">53</a>
+<a href="#L54" id="L54">54</a>
+<a href="#L55" id="L55">55</a>
+<a href="#L56" id="L56">56</a></td><td class="code"><span class="tK">DECLARE</span>
+    <span class="tI">have</span>    <span class="tD">ALIAS FOR $1</span>;
+    <span class="tI">want</span>    <span class="tD">ALIAS FOR $2</span>;
+    <span class="tI">extras</span>  <span class="tD">TEXT[]</span>  <span class="tK">:=</span> <span class="tS">'{}'</span>;
+    <span class="tI">missing</span> <span class="tD">TEXT[]</span>  <span class="tK">:=</span> <span class="tS">'{}'</span>;
+    <span class="tI">res</span>     <span class="tD">BOOLEAN</span> <span class="tK">:=</span> TRUE;
+    <span class="tI">msg</span>     <span class="tD">TEXT</span>    <span class="tK">:=</span> <span class="tS">''</span>;
+    <span class="tI">rec</span>     <span class="tD">RECORD</span>;
+<span class="tK">BEGIN</span>
+    <span class="c0" id="T0e05210ba0d7892d" title="never evaluated"><span class="tK">BEGIN</span>
+        <span class="tC">-- Find extra records.
+</span>        <span class="c0" id="T955f01bea139eb80" title="never evaluated"><span class="tK">FOR</span> <span class="tI">rec</span> <span class="tK">in</span> <span class="l[0, 0, 0, 0]" id="T86e863c6033f01bc" title="never evaluated"><span class="tK">EXECUTE</span> <span class="tS">'SELECT * FROM '</span> || have || <span class="tS">' EXCEPT '</span> || $4
+                        || <span class="tS">'SELECT * FROM '</span> || want </span><span class="tK">LOOP</span>
+            <span class="c0" id="T4b27fd12e35e55bf" title="never evaluated"><span class="tI">extras</span> <span class="tK">:=</span> extras || rec::text;
+        </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+        <span class="tC">-- Find missing records.
+</span>        <span class="tK">FOR</span> <span class="tI">rec</span> <span class="tK">in</span> <span class="l[0, 0, 0, 0]" id="T7feb51c6b60bad3f" title="never evaluated"><span class="tK">EXECUTE</span> <span class="tS">'SELECT * FROM '</span> || want || <span class="tS">' EXCEPT '</span> || $4
+                        || <span class="tS">'SELECT * FROM '</span> || have </span><span class="tK">LOOP</span>
+            <span class="c0" id="T20068a29b060502c" title="never evaluated"><span class="tI">missing</span> <span class="tK">:=</span> missing || rec::text;
+        </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+        <span class="tC">-- Drop the temporary tables.
+</span>        <span class="tK">EXECUTE</span> <span class="tS">'DROP TABLE '</span> || have;
+        <span class="tK">EXECUTE</span> <span class="tS">'DROP TABLE '</span> || want;
+    </span><span class="tK">EXCEPTION</span> <span class="tK">WHEN</span> syntax_error OR datatype_mismatch <span class="tK">THEN</span>
+        <span class="c0" id="Tda08c22c1f85fe06" title="never evaluated"><span class="tI">msg</span> <span class="tK">:=</span> E<span class="tS">'\n'</span> || diag(
+            E<span class="tS">'    Columns differ between queries:\n'</span>
+            || <span class="tS">'        have: ('</span> || _temptypes(have) || E<span class="tS">')\n'</span>
+            || <span class="tS">'        want: ('</span> || _temptypes(want) || <span class="tS">')'</span>
+        );
+        <span class="tK">EXECUTE</span> <span class="tS">'DROP TABLE '</span> || have;
+        <span class="tK">EXECUTE</span> <span class="tS">'DROP TABLE '</span> || want;
+        <span class="c0" id="Tdb8f4c76de46fcee" title="never evaluated"><span class="tK">RETURN</span> ok(FALSE, $3) || msg</span>;
+    </span><span class="tK">END</span>;
+
+    <span class="tC">-- What extra records do we have?
+</span>    <span class="tK">IF</span> <span class="b00" id="Tdb76652de4f819c2" title="never evaluated">extras[1] IS NOT NULL </span><span class="tK">THEN</span>
+        <span class="c0" id="T28c4f160e581734e" title="never evaluated"><span class="tI">res</span> <span class="tK">:=</span> FALSE;
+        <span class="tI">msg</span> <span class="tK">:=</span> E<span class="tS">'\n'</span> || diag(
+            E<span class="tS">'    Extra records:\n        '</span>
+            ||  array_to_string( extras, E<span class="tS">'\n        '</span> )
+        );
+    </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+    <span class="tC">-- What missing records do we have?
+</span>    <span class="tK">IF</span> <span class="b00" id="T45f0a095f827031e" title="never evaluated">missing[1] IS NOT NULL </span><span class="tK">THEN</span>
+        <span class="c0" id="T70c7dac078ffb752" title="never evaluated"><span class="tI">res</span> <span class="tK">:=</span> FALSE;
+        <span class="tI">msg</span> <span class="tK">:=</span> msg || E<span class="tS">'\n'</span> || diag(
+            E<span class="tS">'    Missing records:\n        '</span>
+            ||  array_to_string( missing, E<span class="tS">'\n        '</span> )
+        );
+    </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+    <span class="c0" id="Ta77b9710eaac7262" title="never evaluated"><span class="tK">RETURN</span> ok(res, $3) || msg</span>;
+</span><span class="tK">END</span>;</td></tr></table></div><div class="toc"><strong>Notes</strong><ol><li class="block"><a href="#T0e05210ba0d7892d" onMouseOver="highlight('T0e05210ba0d7892d')">never evaluated</a></li><li class="block"><a href="#T955f01bea139eb80" onMouseOver="highlight('T955f01bea139eb80')">never evaluated</a></li><li class="block"><a href="#T4b27fd12e35e55bf" onMouseOver="highlight('T4b27fd12e35e55bf')">never evaluated</a></li><li class="loop"><a href="#T86e863c6033f01bc" onMouseOver="highlight('T86e863c6033f01bc')">never evaluated</a></li><li class="block"><a href="#T20068a29b060502c" onMouseOver="highlight('T20068a29b060502c')">never evaluated</a></li><li class="loop"><a href="#T7feb51c6b60bad3f" onMouseOver="highlight('T7feb51c6b60bad3f')">never evaluated</a></li><li class="block"><a href="#Tda08c22c1f85fe06" onMouseOver="highlight('Tda08c22c1f85fe06')">never evaluated</a></li><li class="block"><a href="#Tdb8f4c76de46fcee" onMouseOver="highlight('Tdb8f4c76de46fcee')">never evaluated</a></li><li class="branch"><a href="#Tdb76652de4f819c2" onMouseOver="highlight('Tdb76652de4f819c2')">never evaluated</a></li><li class="block"><a href="#T28c4f160e581734e" onMouseOver="highlight('T28c4f160e581734e')">never evaluated</a></li><li class="branch"><a href="#T45f0a095f827031e" onMouseOver="highlight('T45f0a095f827031e')">never evaluated</a></li><li class="block"><a href="#T70c7dac078ffb752" onMouseOver="highlight('T70c7dac078ffb752')">never evaluated</a></li><li class="block"><a href="#Ta77b9710eaac7262" onMouseOver="highlight('Ta77b9710eaac7262')">never evaluated</a></li></ol></div></div><div class="timestamp">Generated by piggly 2.3.1 at October 01, 2025 15:52 UTC</div><a href="index.html" class="return">Return to index</a></body></html>

@@ -1,0 +1,12 @@
+DECLARE
+    pgversion INTEGER := pg_version_num();
+BEGIN
+    perform public.piggly_branch($PIGGLY$6b07717808cef0fa$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$942c80721471d5d8$PIGGLY$, (pgversion < 80200)) THEN
+        perform public.piggly_branch($PIGGLY$797e20dc07027926$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$55837f3d600bd5b6$PIGGLY$);RETURN ARRAY['CREATE', 'TEMPORARY'];
+    ELSE
+        perform public.piggly_branch($PIGGLY$25d9c02af53e49bd$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$8dd17e756cf79c4b$PIGGLY$);RETURN ARRAY['CREATE', 'CONNECT', 'TEMPORARY'];
+    END IF;
+END;

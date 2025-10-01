@@ -1,0 +1,6 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$4271a988111ed9c4$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$39b345670223b9bd$PIGGLY$);RETURN currval('__tresults___numb_seq');
+EXCEPTION
+    WHEN object_not_in_prerequisite_state THEN perform public.piggly_branch($PIGGLY$22400db53b3c7392$PIGGLY$);perform public.piggly_branch($PIGGLY$b40697268fa18bd0$PIGGLY$);RETURN 0;
+END;

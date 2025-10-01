@@ -1,0 +1,10 @@
+DECLARE
+    want REFCURSOR;
+    res  TEXT;
+BEGIN
+    perform public.piggly_branch($PIGGLY$29f87db4f237b994$PIGGLY$);
+    OPEN want FOR EXECUTE _query($2);
+    res := results_ne($1, want, $3);
+    CLOSE want;
+    perform public.piggly_branch($PIGGLY$c36b33ef67316d43$PIGGLY$);RETURN res;
+END;

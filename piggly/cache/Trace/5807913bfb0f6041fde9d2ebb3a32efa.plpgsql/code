@@ -1,0 +1,89 @@
+DECLARE
+  l_item RECORD;
+  l_name item.name%TYPE;
+  l_sell_in item.sell_in%TYPE;
+  l_quality item.quality%TYPE;
+BEGIN
+  perform public.piggly_branch($PIGGLY$d5aae4bf83d4e0d2$PIGGLY$);
+  FOR l_item IN
+    SELECT name, sell_in, quality, ctid FROM item FOR UPDATE
+  LOOP
+    perform public.piggly_cond($PIGGLY$36db9d18e7b4d88b$PIGGLY$, true);
+    perform public.piggly_branch($PIGGLY$755d17c78a6f8631$PIGGLY$);
+    l_name    := l_item.name;
+    l_sell_in := l_item.sell_in;
+    l_quality := l_item.quality;
+
+    IF public.piggly_cond($PIGGLY$43f31024928a7c23$PIGGLY$, (l_name <> 'Aged Brie' AND l_name <> 'Backstage passes to a TAFKAL80ETC concert')) THEN
+      perform public.piggly_branch($PIGGLY$1320bc7ff9e65632$PIGGLY$);
+      IF public.piggly_cond($PIGGLY$b61809afe1a17bc0$PIGGLY$, (l_quality > 0)) THEN
+        perform public.piggly_branch($PIGGLY$33c576007f2b0222$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$6b1943b89052872f$PIGGLY$, (l_name <> 'Sulfuras, Hand of Ragnaros')) THEN
+          perform public.piggly_branch($PIGGLY$3fc508f09bdb70db$PIGGLY$);
+          l_quality := l_quality - 1;
+        END IF;
+      END IF;
+    ELSE
+      perform public.piggly_branch($PIGGLY$3ba1049c2c6acc60$PIGGLY$);
+      IF (public.piggly_cond($PIGGLY$63da88ca6d557c69$PIGGLY$, (l_quality < 50))) THEN
+        perform public.piggly_branch($PIGGLY$0e63c75a474b9038$PIGGLY$);
+        l_quality := l_quality + 1;
+        IF public.piggly_cond($PIGGLY$74a52115d72ca96e$PIGGLY$, (l_name = 'Backstage passes to a TAFKAL80ETC concert')) THEN
+          perform public.piggly_branch($PIGGLY$a66e2d43c01e2a83$PIGGLY$);
+          IF public.piggly_cond($PIGGLY$a2ea6b64a9939fd0$PIGGLY$, (l_sell_in < 11)) THEN
+            perform public.piggly_branch($PIGGLY$99ce2f63829be1d3$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$6f801bbaa2417f6c$PIGGLY$, (l_quality < 50)) THEN
+              perform public.piggly_branch($PIGGLY$8710845e30ff6538$PIGGLY$);
+              l_quality := l_quality + 1;
+            END IF;
+          END IF;
+          IF public.piggly_cond($PIGGLY$503db22e8ed0db28$PIGGLY$, (l_sell_in < 6)) THEN
+            perform public.piggly_branch($PIGGLY$51df91cc576f5c26$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$326286f0877bdea1$PIGGLY$, (l_quality < 50)) THEN
+              perform public.piggly_branch($PIGGLY$5e859b131744a49f$PIGGLY$);
+              l_quality := l_quality + 1;
+            END IF;
+          END IF;
+        END IF;
+      END IF;
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$bffe4fbdbb86c7bd$PIGGLY$, (l_name <> 'Sulfuras, Hand of Ragnaros')) THEN
+      perform public.piggly_branch($PIGGLY$c7cd5b297dd0ba69$PIGGLY$);
+      l_sell_in := l_sell_in - 1;
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$2ef9ce97dd707c11$PIGGLY$, (l_sell_in < 0)) THEN
+      perform public.piggly_branch($PIGGLY$48c331058a5f4c66$PIGGLY$);
+      IF public.piggly_cond($PIGGLY$94545d2b00d671a0$PIGGLY$, (l_name <> 'Aged Brie')) THEN
+        perform public.piggly_branch($PIGGLY$8dcc0fd48d4d6772$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$9d10e2703deff40e$PIGGLY$, (l_name <> 'Backstage passes to a TAFKAL80ETC concert')) THEN
+          perform public.piggly_branch($PIGGLY$2e38c075da863096$PIGGLY$);
+          IF public.piggly_cond($PIGGLY$ef4b76cd5d2d1858$PIGGLY$, (l_quality > 0)) THEN
+            perform public.piggly_branch($PIGGLY$0ed64d085f85411e$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$29b13c064089d5f1$PIGGLY$, (l_name <> 'Sulfuras, Hand of Ragnaros')) THEN
+              perform public.piggly_branch($PIGGLY$db64c09e5d14e5ad$PIGGLY$);
+              l_quality := l_quality - 1;
+            END IF;
+          END IF;
+        ELSE
+          perform public.piggly_branch($PIGGLY$e3fccc9f77ce4ba1$PIGGLY$);
+          l_quality := 0;
+        END IF;
+      ELSE
+        perform public.piggly_branch($PIGGLY$8587d4cd41723b65$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$a8ec8f9d9f9ce320$PIGGLY$, (l_quality < 50)) THEN
+          perform public.piggly_branch($PIGGLY$c18b10a90c274bda$PIGGLY$);
+          l_quality := l_quality + 1;
+        END IF;
+      END IF;
+    END IF;
+
+    UPDATE item
+      SET name = l_name, sell_in = l_sell_in, quality = l_quality
+      WHERE ctid = l_item.ctid;
+  
+    perform public.piggly_signal($PIGGLY$36db9d18e7b4d88b$PIGGLY$, $PIGGLY$@$PIGGLY$);
+  END LOOP;
+perform public.piggly_cond($PIGGLY$36db9d18e7b4d88b$PIGGLY$, false);
+END;

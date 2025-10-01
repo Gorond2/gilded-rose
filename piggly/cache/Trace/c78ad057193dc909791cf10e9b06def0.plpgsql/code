@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner('{r,p}'::char[], $1, $2);
+BEGIN
+    -- Make sure the table exists.
+    perform public.piggly_branch($PIGGLY$cadb22a8e4527fcd$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$1cfbbb0946b49905$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$62f40f578e095c57$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$285b8057e34088a3$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            E'    Table ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$b16cefa2e144be3e$PIGGLY$);RETURN is(owner, $3, $4);
+END;

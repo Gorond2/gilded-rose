@@ -1,0 +1,8 @@
+DECLARE
+    ret integer;
+BEGIN
+    perform public.piggly_branch($PIGGLY$4bba3d28ff13ea8b$PIGGLY$);
+    EXECUTE 'SELECT MAX(id) FROM __tcache__ WHERE label = ' ||
+    quote_literal($1) || ' AND value = ' || $2 INTO ret;
+    perform public.piggly_branch($PIGGLY$4563c342c0a05a4b$PIGGLY$);RETURN ret;
+END;

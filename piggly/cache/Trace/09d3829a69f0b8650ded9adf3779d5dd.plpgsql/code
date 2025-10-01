@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_db_privs( $2, $1::TEXT );
+BEGIN
+    perform public.piggly_branch($PIGGLY$ab71180ae625a365$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$ca6ecfbe3582e9e5$PIGGLY$, (grants[1] = 'invalid_catalog_name')) THEN
+        perform public.piggly_branch($PIGGLY$31f9216580fef1e6$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$948a232012eba4e4$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Database ' || quote_ident($1) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$93ac51cdce238b00$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$227193afd1425655$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$1dec9c059b72c9db$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$8c5c670d8e9f45de$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

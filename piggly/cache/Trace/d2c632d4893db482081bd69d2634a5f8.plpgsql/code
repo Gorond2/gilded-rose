@@ -1,0 +1,12 @@
+DECLARE
+    ret integer[];
+BEGIN
+    perform public.piggly_branch($PIGGLY$e2f77d2fe71452f1$PIGGLY$);
+    EXECUTE 'SELECT ARRAY[id, value] FROM __tcache__ WHERE label = ' ||
+    quote_literal($1) || ' AND id = (SELECT MAX(id) FROM __tcache__ WHERE label = ' ||
+    quote_literal($1) || ') LIMIT 1' INTO ret;
+    perform public.piggly_branch($PIGGLY$2d69a0db90f50a4c$PIGGLY$);RETURN ret;
+EXCEPTION WHEN undefined_table THEN
+   perform public.piggly_branch($PIGGLY$52ddaaa9ce2d3b82$PIGGLY$);
+   perform public.piggly_branch($PIGGLY$d9137e9d4c6e5714$PIGGLY$);RAISE EXCEPTION 'You tried to run a test without a plan! Gotta have a plan';
+END;

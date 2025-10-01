@@ -1,0 +1,17 @@
+DECLARE
+    thing text;
+BEGIN
+    -- Function, cast, or special SQL syntax.
+    perform public.piggly_branch($PIGGLY$311cf182bc1e2e29$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$d1cbe336ef827a66$PIGGLY$, ($1 ~ '^[^'']+[(]' OR $1 ~ '[)]::[^'']+$' OR $1 = ANY('{CURRENT_CATALOG,CURRENT_ROLE,CURRENT_SCHEMA,CURRENT_USER,SESSION_USER,USER,CURRENT_DATE,CURRENT_TIME,CURRENT_TIMESTAMP,LOCALTIME,LOCALTIMESTAMP}'))) THEN
+        perform public.piggly_branch($PIGGLY$36f0cabdcfff7d99$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$d88672f3cdac3f14$PIGGLY$);RETURN is( $1, $3, $4 );
+    END IF;
+
+    EXECUTE 'SELECT is('
+             || COALESCE($1, 'NULL' || '::' || $2) || '::' || $2 || ', '
+             || COALESCE(quote_literal($3), 'NULL') || '::' || $2 || ', '
+             || COALESCE(quote_literal($4), 'NULL')
+    || ')' INTO thing;
+    perform public.piggly_branch($PIGGLY$3c8916959ba174ce$PIGGLY$);RETURN thing;
+END;

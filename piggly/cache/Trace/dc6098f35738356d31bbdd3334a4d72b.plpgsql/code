@@ -1,0 +1,15 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$26f6ec564c9e6fa4$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$b7cb1485ac3eac6f$PIGGLY$, (pg_catalog.has_function_privilege($1, $2, 'EXECUTE'))) THEN
+        perform public.piggly_branch($PIGGLY$646d54da3401f398$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$166f186a44c714c2$PIGGLY$);RETURN '{EXECUTE}';
+    ELSE
+        perform public.piggly_branch($PIGGLY$4019a649e18e8695$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$6a95ab932eb9b676$PIGGLY$);RETURN '{}';
+    END IF;
+EXCEPTION
+    -- Not a valid func name.
+    WHEN undefined_function THEN perform public.piggly_branch($PIGGLY$448deabb9a19a761$PIGGLY$);perform public.piggly_branch($PIGGLY$60f8f4d1b82b8914$PIGGLY$);RETURN '{undefined_function}';
+    -- Not a valid role.
+    WHEN undefined_object   THEN perform public.piggly_branch($PIGGLY$3dcaad552261d79a$PIGGLY$);perform public.piggly_branch($PIGGLY$4ece647c0409e146$PIGGLY$);RETURN '{undefined_role}';
+END;

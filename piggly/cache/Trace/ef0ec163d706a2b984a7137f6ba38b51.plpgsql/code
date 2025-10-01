@@ -1,0 +1,12 @@
+DECLARE
+    id integer;
+BEGIN
+    perform public.piggly_branch($PIGGLY$062ea76ab2cee5f2$PIGGLY$);
+    id := _get_latest( 'todo', -1 );
+    IF public.piggly_cond($PIGGLY$b8a6a2697b8a32b9$PIGGLY$, (id IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$8debe0f5f7d46140$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$3df0d3761967a6e5$PIGGLY$);RAISE EXCEPTION 'todo_end() called without todo_start()';
+    END IF;
+    EXECUTE 'DELETE FROM __tcache__ WHERE id = ' || id;
+    perform public.piggly_branch($PIGGLY$51530ef991322ec7$PIGGLY$);RETURN;
+END;

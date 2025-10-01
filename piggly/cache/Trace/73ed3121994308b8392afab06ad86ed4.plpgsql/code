@@ -1,0 +1,28 @@
+DECLARE
+    akey NAME[];
+    keys TEXT[] := '{}';
+    have TEXT;
+BEGIN
+    perform public.piggly_branch($PIGGLY$7ebd54f43e0e3de8$PIGGLY$);
+    FOR akey IN SELECT * FROM _keys($1, $2, $3) LOOP
+        perform public.piggly_cond($PIGGLY$164c9671fd0840f0$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$b7051d8eea9384e8$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$ba058004a3890e21$PIGGLY$, (akey = $4)) THEN perform public.piggly_branch($PIGGLY$d500ff22e1e0dd42$PIGGLY$);perform public.piggly_branch($PIGGLY$ad3fd549dc931094$PIGGLY$);RETURN pass($5); END IF;
+        keys = keys || akey::text;
+    
+        perform public.piggly_signal($PIGGLY$164c9671fd0840f0$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$164c9671fd0840f0$PIGGLY$, false);
+    IF public.piggly_cond($PIGGLY$c0f643f90efe237e$PIGGLY$, (array_upper(keys, 0) = 1)) THEN
+        perform public.piggly_branch($PIGGLY$307bc12e43b8e76e$PIGGLY$);
+        have := 'No ' || $6 || ' constraints';
+    ELSE
+        perform public.piggly_branch($PIGGLY$6531cb8fb0a7b5a7$PIGGLY$);
+        have := array_to_string(keys, E'\n              ');
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$763892db79045318$PIGGLY$);RETURN fail($5) || E'\n' || diag(
+             '        have: ' || have
+       || E'\n        want: ' || CASE WHEN $4 IS NULL THEN 'NULL' ELSE $4::text END
+    );
+END;

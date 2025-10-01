@@ -1,0 +1,18 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$17e89a57248efb99$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$9a375347b64c038e$PIGGLY$, (pg_catalog.has_foreign_data_wrapper_privilege($1, $2, 'USAGE'))) THEN
+        perform public.piggly_branch($PIGGLY$c2db3c8e99f86352$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$629cacda262794ea$PIGGLY$);RETURN '{USAGE}';
+    ELSE
+        perform public.piggly_branch($PIGGLY$e73d27ed0d983cd3$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$ec626de39458bbab$PIGGLY$);RETURN '{}';
+    END IF;
+EXCEPTION WHEN undefined_object THEN
+    -- Same error code for unknown user or fdw. So figure out which.
+    perform public.piggly_branch($PIGGLY$499350f2b3dfaba8$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$c26060e142b2daba$PIGGLY$);RETURN CASE WHEN SQLERRM LIKE '%' || $1 || '%' THEN
+        '{undefined_role}'
+    ELSE
+        '{undefined_fdw}'
+    END;
+END;

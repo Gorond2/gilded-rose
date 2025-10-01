@@ -1,0 +1,129 @@
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Code Coverage: public.update_quality</title><meta charset="utf-8"/><link rel="stylesheet" type="text/css" href="piggly.css"/><script type="text/javascript" src="highlight.js"><!-- --></script></head><body><div class="header"><p class="summary">public.update_quality</p><table class="summary sortable"><tr><th>Blocks</th><th>Loops</th><th>Branches</th><th>Block Coverage</th><th>Loop Coverage</th><th>Branch Coverage</th></tr><tr class="even"><td class="count">21</td><td class="count">1</td><td class="count">16</td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td></tr></table></div><div class="container"><div class="listing"><table><tr><td class="signature">&nbsp;</td><td class="signature"><span class='tK'>CREATE FUNCTION</span> <b><span class='tI'>public.update_quality</span></b> (  )
+<span class='tK'>RETURNS</span> <span class='tD'>void</span>
+  <span class='tK'>VOLATILE</span></td></tr><tr><td class="lines"><a href="#L1" id="L1">1</a>
+<a href="#L2" id="L2">2</a>
+<a href="#L3" id="L3">3</a>
+<a href="#L4" id="L4">4</a>
+<a href="#L5" id="L5">5</a>
+<a href="#L6" id="L6">6</a>
+<a href="#L7" id="L7">7</a>
+<a href="#L8" id="L8">8</a>
+<a href="#L9" id="L9">9</a>
+<a href="#L10" id="L10">10</a>
+<a href="#L11" id="L11">11</a>
+<a href="#L12" id="L12">12</a>
+<a href="#L13" id="L13">13</a>
+<a href="#L14" id="L14">14</a>
+<a href="#L15" id="L15">15</a>
+<a href="#L16" id="L16">16</a>
+<a href="#L17" id="L17">17</a>
+<a href="#L18" id="L18">18</a>
+<a href="#L19" id="L19">19</a>
+<a href="#L20" id="L20">20</a>
+<a href="#L21" id="L21">21</a>
+<a href="#L22" id="L22">22</a>
+<a href="#L23" id="L23">23</a>
+<a href="#L24" id="L24">24</a>
+<a href="#L25" id="L25">25</a>
+<a href="#L26" id="L26">26</a>
+<a href="#L27" id="L27">27</a>
+<a href="#L28" id="L28">28</a>
+<a href="#L29" id="L29">29</a>
+<a href="#L30" id="L30">30</a>
+<a href="#L31" id="L31">31</a>
+<a href="#L32" id="L32">32</a>
+<a href="#L33" id="L33">33</a>
+<a href="#L34" id="L34">34</a>
+<a href="#L35" id="L35">35</a>
+<a href="#L36" id="L36">36</a>
+<a href="#L37" id="L37">37</a>
+<a href="#L38" id="L38">38</a>
+<a href="#L39" id="L39">39</a>
+<a href="#L40" id="L40">40</a>
+<a href="#L41" id="L41">41</a>
+<a href="#L42" id="L42">42</a>
+<a href="#L43" id="L43">43</a>
+<a href="#L44" id="L44">44</a>
+<a href="#L45" id="L45">45</a>
+<a href="#L46" id="L46">46</a>
+<a href="#L47" id="L47">47</a>
+<a href="#L48" id="L48">48</a>
+<a href="#L49" id="L49">49</a>
+<a href="#L50" id="L50">50</a>
+<a href="#L51" id="L51">51</a>
+<a href="#L52" id="L52">52</a>
+<a href="#L53" id="L53">53</a>
+<a href="#L54" id="L54">54</a>
+<a href="#L55" id="L55">55</a>
+<a href="#L56" id="L56">56</a>
+<a href="#L57" id="L57">57</a>
+<a href="#L58" id="L58">58</a>
+<a href="#L59" id="L59">59</a>
+<a href="#L60" id="L60">60</a>
+<a href="#L61" id="L61">61</a>
+<a href="#L62" id="L62">62</a>
+<a href="#L63" id="L63">63</a>
+<a href="#L64" id="L64">64</a></td><td class="code"><span class="tK">DECLARE</span>
+  <span class="tI">l_item</span> <span class="tD">RECORD</span>;
+  <span class="tI">l_name</span> <span class="tD">item.name%TYPE</span>;
+  <span class="tI">l_sell_in</span> <span class="tD">item.sell_in%TYPE</span>;
+  <span class="tI">l_quality</span> <span class="tD">item.quality%TYPE</span>;
+<span class="tK">BEGIN</span>
+  <span class="c0" id="Td5aae4bf83d4e0d2" title="never evaluated"><span class="tK">FOR</span> <span class="tI">l_item</span> <span class="tK">IN</span>
+    <span class="l[0, 0, 0, 0]" id="T36db9d18e7b4d88b" title="never evaluated"><span class="tK">SELECT</span> name, sell_in, quality, ctid FROM item FOR UPDATE
+  </span><span class="tK">LOOP</span>
+    <span class="c0" id="T755d17c78a6f8631" title="never evaluated"><span class="tI">l_name</span>    <span class="tK">:=</span> l_item.name;
+    <span class="tI">l_sell_in</span> <span class="tK">:=</span> l_item.sell_in;
+    <span class="tI">l_quality</span> <span class="tK">:=</span> l_item.quality;
+
+    <span class="tK">IF</span> <span class="b00" id="T43f31024928a7c23" title="never evaluated">l_name &lt;&gt; <span class="tS">'Aged Brie'</span> AND l_name &lt;&gt; <span class="tS">'Backstage passes to a TAFKAL80ETC concert'</span> </span><span class="tK">THEN</span>
+      <span class="c0" id="T1320bc7ff9e65632" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="Tb61809afe1a17bc0" title="never evaluated">l_quality &gt; 0 </span><span class="tK">THEN</span>
+        <span class="c0" id="T33c576007f2b0222" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T6b1943b89052872f" title="never evaluated">l_name &lt;&gt; <span class="tS">'Sulfuras, Hand of Ragnaros'</span> </span><span class="tK">THEN</span>
+          <span class="c0" id="T3fc508f09bdb70db" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> l_quality - 1;
+        </span><span class="tK">END</span> <span class="tK">IF</span>;
+      </span><span class="tK">END</span> <span class="tK">IF</span>;
+    </span><span class="tK">ELSE</span>
+      <span class="c0" id="T3ba1049c2c6acc60" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T63da88ca6d557c69" title="never evaluated">(l_quality &lt; 50) </span><span class="tK">THEN</span>
+        <span class="c0" id="T0e63c75a474b9038" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> l_quality + 1;
+        <span class="tK">IF</span> <span class="b00" id="T74a52115d72ca96e" title="never evaluated">l_name = <span class="tS">'Backstage passes to a TAFKAL80ETC concert'</span> </span><span class="tK">THEN</span>
+          <span class="c0" id="Ta66e2d43c01e2a83" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="Ta2ea6b64a9939fd0" title="never evaluated">l_sell_in &lt; 11 </span><span class="tK">THEN</span>
+            <span class="c0" id="T99ce2f63829be1d3" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T6f801bbaa2417f6c" title="never evaluated">l_quality &lt; 50 </span><span class="tK">THEN</span>
+              <span class="c0" id="T8710845e30ff6538" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> l_quality + 1;
+            </span><span class="tK">END</span> <span class="tK">IF</span>;
+          </span><span class="tK">END</span> <span class="tK">IF</span>;
+          <span class="tK">IF</span> <span class="b00" id="T503db22e8ed0db28" title="never evaluated">l_sell_in &lt; 6 </span><span class="tK">THEN</span>
+            <span class="c0" id="T51df91cc576f5c26" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T326286f0877bdea1" title="never evaluated">l_quality &lt; 50 </span><span class="tK">THEN</span>
+              <span class="c0" id="T5e859b131744a49f" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> l_quality + 1;
+            </span><span class="tK">END</span> <span class="tK">IF</span>;
+          </span><span class="tK">END</span> <span class="tK">IF</span>;
+        </span><span class="tK">END</span> <span class="tK">IF</span>;
+      </span><span class="tK">END</span> <span class="tK">IF</span>;
+    </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+    <span class="tK">IF</span> <span class="b00" id="Tbffe4fbdbb86c7bd" title="never evaluated">l_name &lt;&gt; <span class="tS">'Sulfuras, Hand of Ragnaros'</span> </span><span class="tK">THEN</span>
+      <span class="c0" id="Tc7cd5b297dd0ba69" title="never evaluated"><span class="tI">l_sell_in</span> <span class="tK">:=</span> l_sell_in - 1;
+    </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+    <span class="tK">IF</span> <span class="b00" id="T2ef9ce97dd707c11" title="never evaluated">l_sell_in &lt; 0 </span><span class="tK">THEN</span>
+      <span class="c0" id="T48c331058a5f4c66" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T94545d2b00d671a0" title="never evaluated">l_name &lt;&gt; <span class="tS">'Aged Brie'</span> </span><span class="tK">THEN</span>
+        <span class="c0" id="T8dcc0fd48d4d6772" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T9d10e2703deff40e" title="never evaluated">l_name &lt;&gt; <span class="tS">'Backstage passes to a TAFKAL80ETC concert'</span> </span><span class="tK">THEN</span>
+          <span class="c0" id="T2e38c075da863096" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="Tef4b76cd5d2d1858" title="never evaluated">l_quality &gt; 0 </span><span class="tK">THEN</span>
+            <span class="c0" id="T0ed64d085f85411e" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T29b13c064089d5f1" title="never evaluated">l_name &lt;&gt; <span class="tS">'Sulfuras, Hand of Ragnaros'</span> </span><span class="tK">THEN</span>
+              <span class="c0" id="Tdb64c09e5d14e5ad" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> l_quality - 1;
+            </span><span class="tK">END</span> <span class="tK">IF</span>;
+          </span><span class="tK">END</span> <span class="tK">IF</span>;
+        </span><span class="tK">ELSE</span>
+          <span class="c0" id="Te3fccc9f77ce4ba1" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> 0;
+        </span><span class="tK">END</span> <span class="tK">IF</span>;
+      </span><span class="tK">ELSE</span>
+        <span class="c0" id="T8587d4cd41723b65" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="Ta8ec8f9d9f9ce320" title="never evaluated">l_quality &lt; 50 </span><span class="tK">THEN</span>
+          <span class="c0" id="Tc18b10a90c274bda" title="never evaluated"><span class="tI">l_quality</span> <span class="tK">:=</span> l_quality + 1;
+        </span><span class="tK">END</span> <span class="tK">IF</span>;
+      </span><span class="tK">END</span> <span class="tK">IF</span>;
+    </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+    <span class="tK">UPDATE</span> item
+      SET name = l_name, sell_in = l_sell_in, quality = l_quality
+      WHERE ctid = l_item.ctid;
+  </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+</span><span class="tK">END</span>;</td></tr></table></div><div class="toc"><strong>Notes</strong><ol><li class="block"><a href="#Td5aae4bf83d4e0d2" onMouseOver="highlight('Td5aae4bf83d4e0d2')">never evaluated</a></li><li class="block"><a href="#T755d17c78a6f8631" onMouseOver="highlight('T755d17c78a6f8631')">never evaluated</a></li><li class="loop"><a href="#T36db9d18e7b4d88b" onMouseOver="highlight('T36db9d18e7b4d88b')">never evaluated</a></li><li class="branch"><a href="#T43f31024928a7c23" onMouseOver="highlight('T43f31024928a7c23')">never evaluated</a></li><li class="block"><a href="#T1320bc7ff9e65632" onMouseOver="highlight('T1320bc7ff9e65632')">never evaluated</a></li><li class="branch"><a href="#Tb61809afe1a17bc0" onMouseOver="highlight('Tb61809afe1a17bc0')">never evaluated</a></li><li class="block"><a href="#T33c576007f2b0222" onMouseOver="highlight('T33c576007f2b0222')">never evaluated</a></li><li class="branch"><a href="#T6b1943b89052872f" onMouseOver="highlight('T6b1943b89052872f')">never evaluated</a></li><li class="block"><a href="#T3fc508f09bdb70db" onMouseOver="highlight('T3fc508f09bdb70db')">never evaluated</a></li><li class="block"><a href="#T3ba1049c2c6acc60" onMouseOver="highlight('T3ba1049c2c6acc60')">never evaluated</a></li><li class="branch"><a href="#T63da88ca6d557c69" onMouseOver="highlight('T63da88ca6d557c69')">never evaluated</a></li><li class="block"><a href="#T0e63c75a474b9038" onMouseOver="highlight('T0e63c75a474b9038')">never evaluated</a></li><li class="branch"><a href="#T74a52115d72ca96e" onMouseOver="highlight('T74a52115d72ca96e')">never evaluated</a></li><li class="block"><a href="#Ta66e2d43c01e2a83" onMouseOver="highlight('Ta66e2d43c01e2a83')">never evaluated</a></li><li class="branch"><a href="#Ta2ea6b64a9939fd0" onMouseOver="highlight('Ta2ea6b64a9939fd0')">never evaluated</a></li><li class="block"><a href="#T99ce2f63829be1d3" onMouseOver="highlight('T99ce2f63829be1d3')">never evaluated</a></li><li class="branch"><a href="#T6f801bbaa2417f6c" onMouseOver="highlight('T6f801bbaa2417f6c')">never evaluated</a></li><li class="block"><a href="#T8710845e30ff6538" onMouseOver="highlight('T8710845e30ff6538')">never evaluated</a></li><li class="branch"><a href="#T503db22e8ed0db28" onMouseOver="highlight('T503db22e8ed0db28')">never evaluated</a></li><li class="block"><a href="#T51df91cc576f5c26" onMouseOver="highlight('T51df91cc576f5c26')">never evaluated</a></li><li class="branch"><a href="#T326286f0877bdea1" onMouseOver="highlight('T326286f0877bdea1')">never evaluated</a></li><li class="block"><a href="#T5e859b131744a49f" onMouseOver="highlight('T5e859b131744a49f')">never evaluated</a></li><li class="branch"><a href="#Tbffe4fbdbb86c7bd" onMouseOver="highlight('Tbffe4fbdbb86c7bd')">never evaluated</a></li><li class="block"><a href="#Tc7cd5b297dd0ba69" onMouseOver="highlight('Tc7cd5b297dd0ba69')">never evaluated</a></li><li class="branch"><a href="#T2ef9ce97dd707c11" onMouseOver="highlight('T2ef9ce97dd707c11')">never evaluated</a></li><li class="block"><a href="#T48c331058a5f4c66" onMouseOver="highlight('T48c331058a5f4c66')">never evaluated</a></li><li class="branch"><a href="#T94545d2b00d671a0" onMouseOver="highlight('T94545d2b00d671a0')">never evaluated</a></li><li class="block"><a href="#T8dcc0fd48d4d6772" onMouseOver="highlight('T8dcc0fd48d4d6772')">never evaluated</a></li><li class="branch"><a href="#T9d10e2703deff40e" onMouseOver="highlight('T9d10e2703deff40e')">never evaluated</a></li><li class="block"><a href="#T2e38c075da863096" onMouseOver="highlight('T2e38c075da863096')">never evaluated</a></li><li class="branch"><a href="#Tef4b76cd5d2d1858" onMouseOver="highlight('Tef4b76cd5d2d1858')">never evaluated</a></li><li class="block"><a href="#T0ed64d085f85411e" onMouseOver="highlight('T0ed64d085f85411e')">never evaluated</a></li><li class="branch"><a href="#T29b13c064089d5f1" onMouseOver="highlight('T29b13c064089d5f1')">never evaluated</a></li><li class="block"><a href="#Tdb64c09e5d14e5ad" onMouseOver="highlight('Tdb64c09e5d14e5ad')">never evaluated</a></li><li class="block"><a href="#Te3fccc9f77ce4ba1" onMouseOver="highlight('Te3fccc9f77ce4ba1')">never evaluated</a></li><li class="block"><a href="#T8587d4cd41723b65" onMouseOver="highlight('T8587d4cd41723b65')">never evaluated</a></li><li class="branch"><a href="#Ta8ec8f9d9f9ce320" onMouseOver="highlight('Ta8ec8f9d9f9ce320')">never evaluated</a></li><li class="block"><a href="#Tc18b10a90c274bda" onMouseOver="highlight('Tc18b10a90c274bda')">never evaluated</a></li></ol></div></div><div class="timestamp">Generated by piggly 2.3.1 at October 01, 2025 15:52 UTC</div><a href="index.html" class="return">Return to index</a></body></html>

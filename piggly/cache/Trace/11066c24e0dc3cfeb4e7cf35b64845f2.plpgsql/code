@@ -1,0 +1,5 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$b1e68c6ac8892e69$PIGGLY$);
+    EXECUTE 'CREATE TEMP TABLE ' || $2 || ' AS ' || _query($1);
+    perform public.piggly_branch($PIGGLY$9d711f233299f175$PIGGLY$);return $2;
+END;

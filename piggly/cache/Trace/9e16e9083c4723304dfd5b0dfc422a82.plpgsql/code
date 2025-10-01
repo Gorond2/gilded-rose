@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_type_owner($1);
+BEGIN
+    -- Make sure the type exists.
+    perform public.piggly_branch($PIGGLY$f41fc04515a6fca9$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$b6db4625d4fb3d6e$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$5821f8e9bffb2994$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$e8a858bfaffef1c6$PIGGLY$);RETURN ok(FALSE, $3) || E'\n' || diag(
+            E'    Type ' || quote_ident($1) || ' not found'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$7bffb53c93f619dd$PIGGLY$);RETURN is(owner, $2, $3);
+END;

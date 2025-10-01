@@ -1,0 +1,42 @@
+DECLARE
+    have_type TEXT;
+    want_type TEXT;
+BEGIN
+    -- Get the data type.
+    perform public.piggly_branch($PIGGLY$b30229d32581bb3b$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$614cf82d45d04408$PIGGLY$, ($1 IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$a807a485c3b88e1f$PIGGLY$);
+        have_type := _get_col_type($2, $3);
+    ELSE
+        perform public.piggly_branch($PIGGLY$1a14518064885304$PIGGLY$);
+        have_type := _get_col_type($1, $2, $3);
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$2e40254afbee1e1b$PIGGLY$, (have_type IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$6c3ecbe2e53e9210$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$1c49a865a3b56537$PIGGLY$);RETURN fail( $5 ) || E'\n' || diag (
+            '   Column ' || COALESCE(quote_ident($1) || '.', '')
+            || quote_ident($2) || '.' || quote_ident($3) || ' does not exist'
+        );
+    END IF;
+
+    want_type := format_type_string($4);
+    IF public.piggly_cond($PIGGLY$ac0a9b6f8bc9be24$PIGGLY$, (want_type IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$78da5602933fc9dd$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$ef726d2211edffc8$PIGGLY$);RETURN fail( $5 ) || E'\n' || diag (
+            '    Type ' || $4 || ' does not exist'
+        );
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$1b4000d63494f76a$PIGGLY$, (have_type = want_type)) THEN
+        -- We're good to go.
+        perform public.piggly_branch($PIGGLY$732a7589fad57948$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$d54a1a92b31c5f0a$PIGGLY$);RETURN ok( true, $5 );
+    END IF;
+
+    -- Wrong data type. tell 'em what we really got.
+    perform public.piggly_branch($PIGGLY$9b2c9d186cc2a6e2$PIGGLY$);RETURN ok( false, $5 ) || E'\n' || diag(
+           '        have: ' || have_type ||
+        E'\n        want: ' || want_type
+    );
+END;

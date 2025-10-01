@@ -1,0 +1,15 @@
+DECLARE
+    want char := _contract_on($3);
+    have char := _rule_on($1, $2);
+BEGIN
+    perform public.piggly_branch($PIGGLY$b5d338d2e12a9002$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$b0d2332b4fbf23ec$PIGGLY$, (have IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$40b182dc0f182bc5$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$1f14892f1a9df524$PIGGLY$);RETURN is( _expand_on(have), _expand_on(want), $4 );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$7385b728a01015f9$PIGGLY$);RETURN ok( false, $4 ) || E'\n' || diag(
+        '    Rule ' || quote_ident($2) || ' does not exist on '
+        || quote_ident($1)
+    );
+END;

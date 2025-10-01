@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_schema_owner($1);
+BEGIN
+    -- Make sure the schema exists.
+    perform public.piggly_branch($PIGGLY$0f00fc7cd57cf026$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$102b282d0fc85f14$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$2c04964b35816688$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$df2ed207dee2142c$PIGGLY$);RETURN ok(FALSE, $3) || E'\n' || diag(
+            E'    Schema ' || quote_ident($1) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$432974b040104a9b$PIGGLY$);RETURN is(owner, $2, $3);
+END;

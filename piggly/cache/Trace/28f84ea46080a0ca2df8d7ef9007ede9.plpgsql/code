@@ -1,0 +1,11 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$7c0288d1f02923a4$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$96ea486c9c95e0a3$PIGGLY$, (pg_version_num() >= 110000)) THEN
+        perform public.piggly_branch($PIGGLY$b7bc60c9f94778cd$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$6826f498e7f366ed$PIGGLY$);RETURN prokind FROM pg_catalog.pg_proc WHERE oid = p_oid;
+    ELSE
+        perform public.piggly_branch($PIGGLY$ba580de26b56afe1$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$bf542a6af01f5617$PIGGLY$);RETURN CASE WHEN proisagg THEN 'a' WHEN proiswindow THEN 'w' ELSE 'f' END
+            FROM pg_catalog.pg_proc WHERE oid = p_oid;
+    END IF;
+END;

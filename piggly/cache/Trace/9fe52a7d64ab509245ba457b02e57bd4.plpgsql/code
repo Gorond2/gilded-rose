@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_index_owner($1, $2);
+BEGIN
+    -- Make sure the index exists.
+    perform public.piggly_branch($PIGGLY$23ab8327126413f6$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$33ac5c1287291e1b$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$ce6a1d08853d7eff$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$7a2b2b74092aeb47$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            E'    Index ' || quote_ident($2) || ' ON ' || quote_ident($1) || ' not found'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$5624425fe5c1c3aa$PIGGLY$);RETURN is(owner, $3, $4);
+END;

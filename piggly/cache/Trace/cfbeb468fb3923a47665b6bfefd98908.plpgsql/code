@@ -1,0 +1,35 @@
+DECLARE
+    todos INT[];
+    note text;
+BEGIN
+    -- Get the latest id and value, because todo() might have been called
+    -- again before the todos ran out for the first call to todo(). This
+    -- allows them to nest.
+    perform public.piggly_branch($PIGGLY$b96527b54c85a456$PIGGLY$);
+    todos := _get_latest('todo');
+    IF public.piggly_cond($PIGGLY$b8ea118113ad7f2b$PIGGLY$, (todos IS NULL)) THEN
+        -- No todos.
+        perform public.piggly_branch($PIGGLY$a2227a6e6312d9bc$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$d0d867f0582015f0$PIGGLY$);RETURN NULL;
+    END IF;
+    IF public.piggly_cond($PIGGLY$92205673433aefa3$PIGGLY$, (todos[2] = 0)) THEN
+        -- Todos depleted. Clean up.
+        perform public.piggly_branch($PIGGLY$addfed6d6740d6cd$PIGGLY$);
+        EXECUTE 'DELETE FROM __tcache__ WHERE id = ' || todos[1];
+        perform public.piggly_branch($PIGGLY$f56482cef510679c$PIGGLY$);RETURN NULL;
+    END IF;
+    -- Decrement the count of counted todos and return the reason.
+    IF public.piggly_cond($PIGGLY$4e44b0493b4edad0$PIGGLY$, (todos[2] <> -1)) THEN
+        perform public.piggly_branch($PIGGLY$e777a30f446542b3$PIGGLY$);
+        PERFORM _set(todos[1], todos[2] - 1);
+    END IF;
+    note := _get_note(todos[1]);
+
+    IF public.piggly_cond($PIGGLY$32a012af07cd944d$PIGGLY$, (todos[2] = 1)) THEN
+        -- This was the last todo, so delete the record.
+        perform public.piggly_branch($PIGGLY$270edccc30946cbd$PIGGLY$);
+        EXECUTE 'DELETE FROM __tcache__ WHERE id = ' || todos[1];
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$ac82f99f87ffdcd2$PIGGLY$);RETURN note;
+END;

@@ -1,0 +1,15 @@
+DECLARE
+    owner NAME := _get_func_owner($1, $2);
+BEGIN
+    -- Make sure the function exists.
+    perform public.piggly_branch($PIGGLY$9d99ec55bcb72bb4$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$61d815e3e45b1af9$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$3425acafb061e861$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$bad6cb5f7233150f$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            E'    Function ' || quote_ident($1) || '(' ||
+                    array_to_string($2, ', ') || ') does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$1592d03c1aebf84f$PIGGLY$);RETURN is(owner, $3, $4);
+END;

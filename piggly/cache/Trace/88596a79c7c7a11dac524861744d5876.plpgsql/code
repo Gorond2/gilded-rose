@@ -1,0 +1,10 @@
+DECLARE
+    have REFCURSOR;
+    res  TEXT;
+BEGIN
+    perform public.piggly_branch($PIGGLY$107d176a42503afd$PIGGLY$);
+    OPEN have FOR EXECUTE _query($1);
+    res := results_ne(have, $2, $3);
+    CLOSE have;
+    perform public.piggly_branch($PIGGLY$7ffb2c99546b4f84$PIGGLY$);RETURN res;
+END;

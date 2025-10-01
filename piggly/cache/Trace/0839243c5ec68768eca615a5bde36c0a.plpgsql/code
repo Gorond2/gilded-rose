@@ -1,0 +1,7 @@
+DECLARE
+    ret integer;
+BEGIN
+    perform public.piggly_branch($PIGGLY$9d534e32a63ab16a$PIGGLY$);
+    EXECUTE 'SELECT value FROM __tcache__ WHERE label = ' || quote_literal($1) || ' LIMIT 1' INTO ret;
+    perform public.piggly_branch($PIGGLY$940ab42e5565d2e7$PIGGLY$);RETURN ret;
+END;

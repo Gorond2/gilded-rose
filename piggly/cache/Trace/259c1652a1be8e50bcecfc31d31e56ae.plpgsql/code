@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner('v'::char, $1);
+BEGIN
+    -- Make sure the view exists.
+    perform public.piggly_branch($PIGGLY$83da61a56c0894c2$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$5f3e0c44605515ec$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$d7de3a17acb67fe3$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$450135780a86333f$PIGGLY$);RETURN ok(FALSE, $3) || E'\n' || diag(
+            E'    View ' || quote_ident($1) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$5733ef54c02d07cb$PIGGLY$);RETURN is(owner, $2, $3);
+END;

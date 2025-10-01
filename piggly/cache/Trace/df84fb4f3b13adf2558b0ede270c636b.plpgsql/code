@@ -1,0 +1,32 @@
+DECLARE
+    privs  TEXT[] := _db_privs();
+    grants TEXT[] := '{}';
+BEGIN
+    perform public.piggly_branch($PIGGLY$ac4fcb2a72bacabc$PIGGLY$);
+    FOR i IN 1..array_upper(privs, 1) LOOP
+        perform public.piggly_cond($PIGGLY$4f1495d8838993e1$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$b7fb16ffc31eca71$PIGGLY$);
+        BEGIN
+            perform public.piggly_branch($PIGGLY$688ff8d330028033$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$9b1903ebb554ccfe$PIGGLY$, (pg_catalog.has_database_privilege($1, $2, privs[i]))) THEN
+                perform public.piggly_branch($PIGGLY$1ca061d0bdd74835$PIGGLY$);
+                grants := grants || privs[i];
+            END IF;
+        EXCEPTION WHEN invalid_catalog_name THEN
+            -- Not a valid db name.
+            perform public.piggly_branch($PIGGLY$597db60b4b3d757a$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$5aa03c9fda4ab7f7$PIGGLY$);RETURN '{invalid_catalog_name}';
+        WHEN undefined_object THEN
+            -- Not a valid role.
+            perform public.piggly_branch($PIGGLY$7b3fc276402ebac3$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$1082654bfd6b8fc0$PIGGLY$);RETURN '{undefined_role}';
+        WHEN invalid_parameter_value THEN
+            -- Not a valid permission on this version of PostgreSQL; ignore;
+        perform public.piggly_branch($PIGGLY$3c1725ad1cf66fa5$PIGGLY$);
+        END;
+    
+        perform public.piggly_signal($PIGGLY$4f1495d8838993e1$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$4f1495d8838993e1$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$0e749f386e1aa0e3$PIGGLY$);RETURN grants;
+END;

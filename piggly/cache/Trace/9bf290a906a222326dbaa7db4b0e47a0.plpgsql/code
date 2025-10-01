@@ -1,0 +1,28 @@
+DECLARE
+    what    ALIAS FOR $1;
+    extras  ALIAS FOR $2;
+    missing ALIAS FOR $3;
+    descr   ALIAS FOR $4;
+    msg     TEXT    := '';
+    res     BOOLEAN := TRUE;
+BEGIN
+    perform public.piggly_branch($PIGGLY$487ecc693a071de7$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$e59c9cd7b3ab0738$PIGGLY$, (extras[1] IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$fd3147642ecf1e36$PIGGLY$);
+        res = FALSE;
+        msg := E'\n' || diag(
+            '    Extra ' || what || E':\n        '
+            ||  _array_to_sorted_string( extras, E'\n        ' )
+        );
+    END IF;
+    IF public.piggly_cond($PIGGLY$cc5f57294a0b51ef$PIGGLY$, (missing[1] IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$305ce2d73ce0db56$PIGGLY$);
+        res = FALSE;
+        msg := msg || E'\n' || diag(
+            '    Missing ' || what || E':\n        '
+            ||  _array_to_sorted_string( missing, E'\n        ' )
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$a13b035c88e55b64$PIGGLY$);RETURN ok(res, descr) || msg;
+END;

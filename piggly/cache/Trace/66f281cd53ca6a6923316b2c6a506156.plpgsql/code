@@ -1,0 +1,18 @@
+DECLARE
+    output TEXT[];
+BEGIN
+    perform public.piggly_branch($PIGGLY$1fe6ae0c18e17952$PIGGLY$);
+    output := '{}';
+    FOR i IN 1..how_many LOOP
+        perform public.piggly_cond($PIGGLY$6ad6ff949539b323$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$f7f408837688e124$PIGGLY$);
+        output = array_append(
+            output,
+            ok( TRUE ) || ' ' || diag( 'SKIP' || COALESCE( ' ' || why, '') )
+        );
+    
+        perform public.piggly_signal($PIGGLY$6ad6ff949539b323$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$6ad6ff949539b323$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$944a4a4eb1fc575f$PIGGLY$);RETURN array_to_string(output, E'\n');
+END;

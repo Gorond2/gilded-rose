@@ -1,0 +1,9 @@
+DECLARE
+    is_it boolean := _is_instead($1, $2);
+BEGIN
+    perform public.piggly_branch($PIGGLY$ce5b9c20d7c15862$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$97fa9ba2483a9bd2$PIGGLY$, (is_it IS NOT NULL)) THEN perform public.piggly_branch($PIGGLY$df157451448e1916$PIGGLY$);perform public.piggly_branch($PIGGLY$d49245d1e2bff142$PIGGLY$);RETURN ok( is_it, $3 ); END IF;
+    perform public.piggly_branch($PIGGLY$bcafbfb5161e4e62$PIGGLY$);RETURN ok( FALSE, $3 ) || E'\n' || diag(
+        '    Rule ' || quote_ident($2) || ' does not exist'
+    );
+END;

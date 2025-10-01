@@ -1,0 +1,23 @@
+DECLARE
+    grants TEXT[] := _get_col_privs( $4, quote_ident($1) || '.' || quote_ident($2), $3 );
+BEGIN
+    perform public.piggly_branch($PIGGLY$9585510ba07fd050$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$b27e221b3d64aeb8$PIGGLY$, (grants[1] = 'undefined_column')) THEN
+        perform public.piggly_branch($PIGGLY$bc51cb6d94af31dd$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$c6271bce7be29321$PIGGLY$);RETURN ok(FALSE, $6) || E'\n' || diag(
+            '    Column ' || quote_ident($1) || '.' || quote_ident($2) || '.' || quote_ident($3)
+            || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$2df8b2173b2e2bb7$PIGGLY$, (grants[1] = 'undefined_table')) THEN
+        perform public.piggly_branch($PIGGLY$c04c7dd82cb5b36b$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$8f46a973ddc63f95$PIGGLY$);RETURN ok(FALSE, $6) || E'\n' || diag(
+            '    Table ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$7e05f858903c2be7$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$5133b56c6b9c4943$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$c3c4f2fae47f1328$PIGGLY$);RETURN ok(FALSE, $6) || E'\n' || diag(
+            '    Role ' || quote_ident($4) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$5c19074159ebcb0c$PIGGLY$);RETURN _assets_are('privileges', grants, $5, $6);
+END;

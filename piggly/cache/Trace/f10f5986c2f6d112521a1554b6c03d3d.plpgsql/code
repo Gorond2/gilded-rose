@@ -1,0 +1,14 @@
+DECLARE
+    rcount integer;
+BEGIN
+    perform public.piggly_branch($PIGGLY$24bfe99fa392c6d9$PIGGLY$);
+    EXECUTE 'UPDATE __tcache__ SET value = ' || $2
+        || CASE WHEN $3 IS NULL THEN '' ELSE ', note = ' || quote_literal($3) END
+        || ' WHERE label = ' || quote_literal($1);
+    GET DIAGNOSTICS rcount = ROW_COUNT;
+    IF public.piggly_cond($PIGGLY$c290668fa5ca9471$PIGGLY$, (rcount = 0)) THEN
+       perform public.piggly_branch($PIGGLY$54047ad924c19ea6$PIGGLY$);
+       perform public.piggly_branch($PIGGLY$736a4559647fe592$PIGGLY$);RETURN _add( $1, $2, $3 );
+    END IF;
+    perform public.piggly_branch($PIGGLY$4207db2b0e8467dd$PIGGLY$);RETURN $2;
+END;

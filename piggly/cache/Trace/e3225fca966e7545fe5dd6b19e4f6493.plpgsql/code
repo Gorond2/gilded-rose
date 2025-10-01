@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_fdw_privs( $2, $1::TEXT );
+BEGIN
+    perform public.piggly_branch($PIGGLY$65b8cb55a0e8c33f$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$d73dbd300a0bce69$PIGGLY$, (grants[1] = 'undefined_fdw')) THEN
+        perform public.piggly_branch($PIGGLY$e585886f30425f92$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$5b976c3cb5ac8779$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    FDW ' || quote_ident($1) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$0046e352066bc904$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$caa09b9db079b9dc$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$7e94a187fd661eb1$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$87298376bb8f4113$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

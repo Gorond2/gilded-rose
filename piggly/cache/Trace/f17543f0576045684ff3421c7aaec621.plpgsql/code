@@ -1,0 +1,18 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$f166d2e9629f4d07$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$858d3ba2634a248b$PIGGLY$, (pg_catalog.has_tablespace_privilege($1, $2, 'CREATE'))) THEN
+        perform public.piggly_branch($PIGGLY$2f37dfcddf5dacb7$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$e9f56a899971d801$PIGGLY$);RETURN '{CREATE}';
+    ELSE
+        perform public.piggly_branch($PIGGLY$08a96e050c7681ba$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$d949ac285ddd3562$PIGGLY$);RETURN '{}';
+    END IF;
+EXCEPTION WHEN undefined_object THEN
+    -- Same error code for unknown user or tablespace. So figure out which.
+    perform public.piggly_branch($PIGGLY$ebf6ebe0bd1a400f$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$36ca6d4d5ca22ca2$PIGGLY$);RETURN CASE WHEN SQLERRM LIKE '%' || $1 || '%' THEN
+        '{undefined_role}'
+    ELSE
+        '{undefined_tablespace}'
+    END;
+END;

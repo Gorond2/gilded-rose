@@ -1,0 +1,8 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$41097a55acfcf64f$PIGGLY$);
+    EXECUTE _query($1);
+    perform public.piggly_branch($PIGGLY$979f2d2b44c84ae0$PIGGLY$);RETURN ok( FALSE, $3 ) || E'\n' || diag( '    no exception thrown' );
+EXCEPTION WHEN OTHERS THEN
+    perform public.piggly_branch($PIGGLY$bd2b903ecd6f8763$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$08ee26981f758a0f$PIGGLY$);return _tlike( SQLERRM ~~ $2, SQLERRM, $2, $3 );
+END;

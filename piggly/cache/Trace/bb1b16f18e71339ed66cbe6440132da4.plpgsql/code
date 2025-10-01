@@ -1,0 +1,32 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$10b759de48dd2fa4$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$11236358d6a673be$PIGGLY$, (NOT _cexists( $1, $2, $3 ))) THEN
+        perform public.piggly_branch($PIGGLY$522f37ee27cc6592$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$8c304452cf9ae3f8$PIGGLY$);RETURN fail( $5 ) || E'\n'
+            || diag ('    Column ' || quote_ident($1) || '.' || quote_ident($2) || '.' || quote_ident($3) || ' does not exist' );
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$a99cdf3c4a7c9075$PIGGLY$, (NOT _has_def( $1, $2, $3 ))) THEN
+        perform public.piggly_branch($PIGGLY$45914593a3bea374$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$928a7f3858fb61ae$PIGGLY$);RETURN fail( $5 ) || E'\n'
+            || diag ('    Column ' || quote_ident($1) || '.' || quote_ident($2) || '.' || quote_ident($3) || ' has no default' );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$5a134d254f58b00f$PIGGLY$);RETURN _def_is(
+        pg_catalog.pg_get_expr(d.adbin, d.adrelid),
+        pg_catalog.format_type(a.atttypid, a.atttypmod),
+        $4, $5
+    )
+      FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c, pg_catalog.pg_attribute a,
+           pg_catalog.pg_attrdef d
+     WHERE n.oid = c.relnamespace
+       AND c.oid = a.attrelid
+       AND a.atthasdef
+       AND a.attrelid = d.adrelid
+       AND a.attnum = d.adnum
+       AND n.nspname = $1
+       AND c.relname = $2
+       AND a.attnum > 0
+       AND NOT a.attisdropped
+       AND a.attname = $3;
+END;

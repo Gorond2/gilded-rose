@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_schema_privs( $2, $1::TEXT );
+BEGIN
+    perform public.piggly_branch($PIGGLY$a5bee96a9c3fceb8$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$ef02e2898d110c35$PIGGLY$, (grants[1] = 'invalid_schema_name')) THEN
+        perform public.piggly_branch($PIGGLY$9b63e99d28e7cfe6$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$cdc9bf377f3c0adb$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Schema ' || quote_ident($1) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$d5ccc5b9ba3637b6$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$023694a75643493a$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$df1c0ed67a5f979e$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$fa974ff8b8ba62dc$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

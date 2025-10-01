@@ -1,0 +1,9 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$2e95f5ee5e583457$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$98efc2ab6cb2d97d$PIGGLY$, (NOT _cexists( $1, $2 ))) THEN
+        perform public.piggly_branch($PIGGLY$d07ddea624317258$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$3460e6bb6274a31c$PIGGLY$);RETURN fail( $3 ) || E'\n'
+            || diag ('    Column ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist' );
+    END IF;
+    perform public.piggly_branch($PIGGLY$5c4086efc5fac77d$PIGGLY$);RETURN ok( _has_def( $1, $2 ), $3 );
+END;

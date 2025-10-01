@@ -1,0 +1,7 @@
+DECLARE
+    todos integer;
+BEGIN
+    perform public.piggly_branch($PIGGLY$9ed213ac821466f7$PIGGLY$);
+    todos := _get('todo');
+    perform public.piggly_branch($PIGGLY$8f883dafdd77d977$PIGGLY$);RETURN CASE WHEN todos IS NULL THEN FALSE ELSE TRUE END;
+END;

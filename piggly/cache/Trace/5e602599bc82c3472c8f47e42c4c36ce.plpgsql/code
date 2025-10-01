@@ -1,0 +1,17 @@
+DECLARE
+    query     TEXT := _query($1);
+    max_time  ALIAS FOR $2;
+    descr     ALIAS FOR $3;
+    starts_at TEXT;
+    act_time  NUMERIC;
+BEGIN
+    perform public.piggly_branch($PIGGLY$adf546b1e1598a38$PIGGLY$);
+    starts_at := timeofday();
+    EXECUTE query;
+    act_time := extract( millisecond from timeofday()::timestamptz - starts_at::timestamptz);
+    IF public.piggly_cond($PIGGLY$84d2bf0f8cc648e3$PIGGLY$, (act_time < max_time)) THEN perform public.piggly_branch($PIGGLY$9d3a1a33a1a48da6$PIGGLY$);perform public.piggly_branch($PIGGLY$2b723e67432129c6$PIGGLY$);RETURN ok(TRUE, descr); END IF;
+    perform public.piggly_branch($PIGGLY$5e625a218542eb44$PIGGLY$);RETURN ok( FALSE, descr ) || E'\n' || diag(
+           '      runtime: ' || act_time || ' ms' ||
+        E'\n      exceeds: ' || max_time || ' ms'
+    );
+END;

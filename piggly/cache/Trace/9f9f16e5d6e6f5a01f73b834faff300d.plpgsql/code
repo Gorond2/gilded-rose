@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_sequence_privs( $2, quote_ident($1) );
+BEGIN
+    perform public.piggly_branch($PIGGLY$af6e1d6077cc50ea$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$574014b5d5539a3b$PIGGLY$, (grants[1] = 'undefined_table')) THEN
+        perform public.piggly_branch($PIGGLY$83b7a5fa93d37112$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$20e92ed67901b376$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Sequence ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$7e8f3708633d1fca$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$5c49144a61c0f6c3$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$e715fe8851db3c65$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$1e47b6610c9170a0$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

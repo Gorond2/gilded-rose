@@ -1,0 +1,10 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$3c61fef2377d4e26$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$af4dc6d4ee62fa43$PIGGLY$, (octet_length($2) = 5)) THEN
+        perform public.piggly_branch($PIGGLY$dfb291dead81ec0b$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$9738ef5b98dfe8ac$PIGGLY$);RETURN throws_ok( $1, $2::char(5), $3, NULL );
+    ELSE
+        perform public.piggly_branch($PIGGLY$2b64c8289c85f937$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$af812b55720bd948$PIGGLY$);RETURN throws_ok( $1, NULL, $2, $3 );
+    END IF;
+END;

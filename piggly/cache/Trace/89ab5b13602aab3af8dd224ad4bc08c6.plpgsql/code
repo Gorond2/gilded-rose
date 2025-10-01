@@ -1,0 +1,11 @@
+DECLARE
+    rec    RECORD;
+BEGIN
+    perform public.piggly_branch($PIGGLY$555b5d94a91cb700$PIGGLY$);
+    EXECUTE _query($1) INTO rec;
+    IF public.piggly_cond($PIGGLY$ba5d943ee8ba9e51$PIGGLY$, (NOT rec IS DISTINCT FROM $2)) THEN perform public.piggly_branch($PIGGLY$02b8f99300b75175$PIGGLY$);perform public.piggly_branch($PIGGLY$b002a757a39cb347$PIGGLY$);RETURN ok(true, $3); END IF;
+    perform public.piggly_branch($PIGGLY$a2e7187bcf2ca273$PIGGLY$);RETURN ok(false, $3 ) || E'\n' || diag(
+           '        have: ' || CASE WHEN rec IS NULL THEN 'NULL' ELSE rec::text END ||
+        E'\n        want: ' || CASE WHEN $2  IS NULL THEN 'NULL' ELSE $2::text  END
+    );
+END;

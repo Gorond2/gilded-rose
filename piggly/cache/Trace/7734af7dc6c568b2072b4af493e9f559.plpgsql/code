@@ -1,0 +1,40 @@
+DECLARE
+    have       ALIAS FOR $1;
+    want       ALIAS FOR $2;
+    have_rec   RECORD;
+    want_rec   RECORD;
+    have_found BOOLEAN;
+    want_found BOOLEAN;
+    err_msg    text := 'details not available in pg <= 9.1';
+BEGIN
+    perform public.piggly_branch($PIGGLY$bfed51f15010ac12$PIGGLY$);
+    FETCH have INTO have_rec;
+    have_found := FOUND;
+    FETCH want INTO want_rec;
+    want_found := FOUND;
+    WHILE public.piggly_cond($PIGGLY$a4170dffbe4358b6$PIGGLY$, (have_found OR want_found)) LOOP
+        perform public.piggly_branch($PIGGLY$c3ce7a926ec84ad9$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$1e98c6df9ffdf369$PIGGLY$, (have_rec IS DISTINCT FROM want_rec OR have_found <> want_found)) THEN
+            perform public.piggly_branch($PIGGLY$da40ca2c47c71c15$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$c52c9369ecd827be$PIGGLY$);RETURN ok( true, $3 );
+        ELSE
+            perform public.piggly_branch($PIGGLY$cd3aebaea1b5871d$PIGGLY$);
+            FETCH have INTO have_rec;
+            have_found := FOUND;
+            FETCH want INTO want_rec;
+            want_found := FOUND;
+        END IF;
+    END LOOP;
+    perform public.piggly_branch($PIGGLY$da4688d3f3011caf$PIGGLY$);RETURN ok( false, $3 );
+EXCEPTION
+    WHEN datatype_mismatch THEN
+        perform public.piggly_branch($PIGGLY$f3aeeb8d901f6cc6$PIGGLY$);
+        GET STACKED DIAGNOSTICS err_msg = MESSAGE_TEXT;
+        perform public.piggly_branch($PIGGLY$d341b0f5eb6852f4$PIGGLY$);RETURN ok( false, $3 ) || E'\n' || diag(
+            E'    Number of columns or their types differ between the queries' ||
+            CASE WHEN have_rec::TEXT = want_rec::text THEN '' ELSE E':\n' ||
+                '        have: ' || CASE WHEN have_found THEN have_rec::text ELSE 'NULL' END || E'\n' ||
+                '        want: ' || CASE WHEN want_found THEN want_rec::text ELSE 'NULL' END
+            END || E'\n        ERROR: ' || err_msg
+        );
+END;

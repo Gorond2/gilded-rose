@@ -1,0 +1,25 @@
+DECLARE
+    privs  TEXT[] := ARRAY['INSERT', 'REFERENCES', 'SELECT', 'UPDATE'];
+    grants TEXT[] := '{}';
+BEGIN
+    perform public.piggly_branch($PIGGLY$16d441e2fe7fe341$PIGGLY$);
+    FOR i IN 1..array_upper(privs, 1) LOOP
+        perform public.piggly_cond($PIGGLY$cc0ec2ff4d7fb08b$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$23294c15892e99c8$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$d4db0aafe32829b4$PIGGLY$, (pg_catalog.has_column_privilege($1, $2, $3, privs[i]))) THEN
+            perform public.piggly_branch($PIGGLY$8081ee359e3b0447$PIGGLY$);
+            grants := grants || privs[i];
+        END IF;
+    
+        perform public.piggly_signal($PIGGLY$cc0ec2ff4d7fb08b$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$cc0ec2ff4d7fb08b$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$44627cb281fad4c5$PIGGLY$);RETURN grants;
+EXCEPTION
+    -- Not a valid column name.
+    WHEN undefined_column THEN perform public.piggly_branch($PIGGLY$8c5d9b0d64dadd9f$PIGGLY$);perform public.piggly_branch($PIGGLY$0f7522bca6d79d12$PIGGLY$);RETURN '{undefined_column}';
+    -- Not a valid table name.
+    WHEN undefined_table THEN perform public.piggly_branch($PIGGLY$f6cfdc74f866bb48$PIGGLY$);perform public.piggly_branch($PIGGLY$1efa503ce6531c28$PIGGLY$);RETURN '{undefined_table}';
+    -- Not a valid role.
+    WHEN undefined_object THEN perform public.piggly_branch($PIGGLY$e81393b01abe78f9$PIGGLY$);perform public.piggly_branch($PIGGLY$ff9d15d53ce3d45e$PIGGLY$);RETURN '{undefined_role}';
+END;

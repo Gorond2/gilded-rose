@@ -1,0 +1,180 @@
+DECLARE
+    startup  ALIAS FOR $1;
+    shutdown ALIAS FOR $2;
+    setup    ALIAS FOR $3;
+    teardown ALIAS FOR $4;
+    tests    ALIAS FOR $5;
+    tap      TEXT;
+    tfaild   INTEGER := 0;
+    ffaild   INTEGER := 0;
+    tnumb    INTEGER := 0;
+    fnumb    INTEGER := 0;
+    tok      BOOLEAN := TRUE;
+BEGIN
+    perform public.piggly_branch($PIGGLY$bd4d7225015ecbc8$PIGGLY$);
+    BEGIN
+        -- No plan support.
+        perform public.piggly_branch($PIGGLY$f523403089271c54$PIGGLY$);
+        PERFORM * FROM no_plan();
+        FOR tap IN SELECT * FROM _runem(startup, false) LOOP perform public.piggly_cond($PIGGLY$511ebdb9af7ca3a0$PIGGLY$, true);perform public.piggly_branch($PIGGLY$9b46210b0881d796$PIGGLY$);perform public.piggly_branch($PIGGLY$372a83abb703e8d8$PIGGLY$);RETURN NEXT tap; perform public.piggly_signal($PIGGLY$511ebdb9af7ca3a0$PIGGLY$, $PIGGLY$@$PIGGLY$);END LOOP;
+perform public.piggly_cond($PIGGLY$511ebdb9af7ca3a0$PIGGLY$, false);
+    EXCEPTION
+        -- Catch all exceptions and simply rethrow custom exceptions. This
+        -- will roll back everything in the above block.
+        WHEN raise_exception THEN perform public.piggly_branch($PIGGLY$8483bad587cb6c42$PIGGLY$);perform public.piggly_branch($PIGGLY$12d378d721215215$PIGGLY$);RAISE EXCEPTION '%', SQLERRM;
+    END;
+
+    -- Record how startup tests have failed.
+    tfaild := num_failed();
+
+    FOR i IN 1..COALESCE(array_upper(tests, 1), 0) LOOP
+
+        -- What subtest are we running?
+        perform public.piggly_cond($PIGGLY$9074747581d7fc98$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$365f69504358ebe6$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$a464d9255af7d9d3$PIGGLY$);RETURN NEXT diag_test_name('Subtest: ' || tests[i]);
+
+        -- Reset the results.
+        tok := TRUE;
+        tnumb := COALESCE(_get('curr_test'), 0);
+
+        IF public.piggly_cond($PIGGLY$574ae62d6624803b$PIGGLY$, (tnumb > 0)) THEN
+            perform public.piggly_branch($PIGGLY$f2f94afd30bbd183$PIGGLY$);
+            EXECUTE 'ALTER SEQUENCE __tresults___numb_seq RESTART WITH 1';
+            PERFORM _set('curr_test', 0);
+            PERFORM _set('failed', 0);
+        END IF;
+
+        DECLARE
+            errstate text;
+            errmsg   text;
+            detail   text;
+            hint     text;
+            context  text;
+            schname  text;
+            tabname  text;
+            colname  text;
+            chkname  text;
+            typname  text;
+        BEGIN
+            perform public.piggly_branch($PIGGLY$c22e44ce1ce230b8$PIGGLY$);
+            BEGIN
+                -- Run the setup functions.
+                perform public.piggly_branch($PIGGLY$a50f62536009ea27$PIGGLY$);
+                FOR tap IN SELECT * FROM _runem(setup, false) LOOP
+                    perform public.piggly_cond($PIGGLY$ff590f7f7496ba53$PIGGLY$, true);
+                    perform public.piggly_branch($PIGGLY$6528dad2bab9320a$PIGGLY$);
+                    perform public.piggly_branch($PIGGLY$2bca44e5b4101379$PIGGLY$);RETURN NEXT regexp_replace(tap, '^', '    ', 'gn');
+                
+                    perform public.piggly_signal($PIGGLY$ff590f7f7496ba53$PIGGLY$, $PIGGLY$@$PIGGLY$);
+                END LOOP;
+perform public.piggly_cond($PIGGLY$ff590f7f7496ba53$PIGGLY$, false);
+
+                -- Run the actual test function.
+                FOR tap IN EXECUTE 'SELECT * FROM ' || tests[i] || '()' LOOP
+                    perform public.piggly_cond($PIGGLY$fbb6c2c4cb2fb7c6$PIGGLY$, true);
+                    perform public.piggly_branch($PIGGLY$86c8428cd43d47d6$PIGGLY$);
+                    perform public.piggly_branch($PIGGLY$68f6a90506f67494$PIGGLY$);RETURN NEXT regexp_replace(tap, '^', '    ', 'gn');
+                
+                    perform public.piggly_signal($PIGGLY$fbb6c2c4cb2fb7c6$PIGGLY$, $PIGGLY$@$PIGGLY$);
+                END LOOP;
+perform public.piggly_cond($PIGGLY$fbb6c2c4cb2fb7c6$PIGGLY$, false);
+
+                -- Run the teardown functions.
+                FOR tap IN SELECT * FROM _runem(teardown, false) LOOP
+                    perform public.piggly_cond($PIGGLY$d5ba037fdcef0cf8$PIGGLY$, true);
+                    perform public.piggly_branch($PIGGLY$ab0ae0cf18c614e9$PIGGLY$);
+                    perform public.piggly_branch($PIGGLY$3d2bfecdb74e13f3$PIGGLY$);RETURN NEXT regexp_replace(tap, '^', '    ', 'gn');
+                
+                    perform public.piggly_signal($PIGGLY$d5ba037fdcef0cf8$PIGGLY$, $PIGGLY$@$PIGGLY$);
+                END LOOP;
+perform public.piggly_cond($PIGGLY$d5ba037fdcef0cf8$PIGGLY$, false);
+
+                -- Emit the plan.
+                fnumb := COALESCE(_get('curr_test'), 0);
+                perform public.piggly_branch($PIGGLY$cf00860715ca6672$PIGGLY$);RETURN NEXT '    1..' || fnumb;
+
+                -- Emit any error messages.
+                IF public.piggly_cond($PIGGLY$34bf30774336e801$PIGGLY$, (fnumb = 0)) THEN
+                    perform public.piggly_branch($PIGGLY$16731ac74419681c$PIGGLY$);
+                    perform public.piggly_branch($PIGGLY$1edfddcf5f6c4da6$PIGGLY$);RETURN NEXT '    # No tests run!';
+                    tok = false;
+                ELSE
+                    -- Report failures.
+                    perform public.piggly_branch($PIGGLY$35d126c70d86d5fe$PIGGLY$);
+                    ffaild := num_failed();
+                    IF public.piggly_cond($PIGGLY$21a6166d4ac482c9$PIGGLY$, (ffaild > 0)) THEN
+                        perform public.piggly_branch($PIGGLY$3d615d533f61ce71$PIGGLY$);
+                        tok := FALSE;
+                        perform public.piggly_branch($PIGGLY$de3e9de5dcde9fb9$PIGGLY$);RETURN NEXT '    ' || diag(
+                            'Looks like you failed ' || ffaild || ' test' ||
+                             CASE ffaild WHEN 1 THEN '' ELSE 's' END
+                             || ' of ' || fnumb
+                        );
+                    END IF;
+                END IF;
+
+            EXCEPTION WHEN OTHERS THEN
+                -- Something went wrong. Record that fact.
+                perform public.piggly_branch($PIGGLY$ef626ea760d88f53$PIGGLY$);
+                errstate := SQLSTATE;
+                errmsg := SQLERRM;
+                GET STACKED DIAGNOSTICS
+                    detail  = PG_EXCEPTION_DETAIL,
+                    hint    = PG_EXCEPTION_HINT,
+                    context = PG_EXCEPTION_CONTEXT,
+                    schname = SCHEMA_NAME,
+                    tabname = TABLE_NAME,
+                    colname = COLUMN_NAME,
+                    chkname = CONSTRAINT_NAME,
+                    typname = PG_DATATYPE_NAME;
+            END;
+
+            -- Always raise an exception to rollback any changes.
+            perform public.piggly_branch($PIGGLY$3917993536f21ff4$PIGGLY$);RAISE EXCEPTION '__TAP_ROLLBACK__';
+
+        EXCEPTION WHEN raise_exception THEN
+            perform public.piggly_branch($PIGGLY$c30414d7577cb1de$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$2f26f473b3fbb545$PIGGLY$, (errmsg IS NOT NULL)) THEN
+                -- Something went wrong. Emit the error message.
+                perform public.piggly_branch($PIGGLY$9470707f7169f6fe$PIGGLY$);
+                tok := FALSE;
+               perform public.piggly_branch($PIGGLY$909b26bb518b97af$PIGGLY$);RETURN NEXT regexp_replace( diag('Test died: ' || _error_diag(
+                   errstate, errmsg, detail, hint, context, schname, tabname, colname, chkname, typname
+               )), '^', '    ', 'gn');
+                errmsg := NULL;
+            END IF;
+        END;
+
+        -- Restore the sequence.
+        EXECUTE 'ALTER SEQUENCE __tresults___numb_seq RESTART WITH ' || tnumb + 1;
+        PERFORM _set('curr_test', tnumb);
+        PERFORM _set('failed', tfaild);
+
+        -- Record this test.
+        perform public.piggly_branch($PIGGLY$2126aca9f9d44618$PIGGLY$);RETURN NEXT ok(tok, tests[i]);
+        IF public.piggly_cond($PIGGLY$46053cab914dafcb$PIGGLY$, (NOT tok)) THEN perform public.piggly_branch($PIGGLY$71f24efe132862e6$PIGGLY$);tfaild := tfaild + 1; END IF;
+
+    
+        perform public.piggly_signal($PIGGLY$9074747581d7fc98$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$9074747581d7fc98$PIGGLY$, false);
+
+    -- Run the shutdown functions.
+    FOR tap IN SELECT * FROM _runem(shutdown, false) LOOP perform public.piggly_cond($PIGGLY$8b4879273beebbb7$PIGGLY$, true);perform public.piggly_branch($PIGGLY$8c70819f3028b658$PIGGLY$);perform public.piggly_branch($PIGGLY$0505703375ad7e89$PIGGLY$);RETURN NEXT tap; perform public.piggly_signal($PIGGLY$8b4879273beebbb7$PIGGLY$, $PIGGLY$@$PIGGLY$);END LOOP;
+perform public.piggly_cond($PIGGLY$8b4879273beebbb7$PIGGLY$, false);
+
+    -- Finish up.
+    FOR tap IN SELECT * FROM _finish( COALESCE(_get('curr_test'), 0), 0, tfaild ) LOOP
+        perform public.piggly_cond($PIGGLY$fa7e8b608d9ef3a5$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$6fa0c7e5d71c79d5$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$5f564e2d0b836a19$PIGGLY$);RETURN NEXT tap;
+    
+        perform public.piggly_signal($PIGGLY$fa7e8b608d9ef3a5$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$fa7e8b608d9ef3a5$PIGGLY$, false);
+
+    -- Clean up and return.
+    PERFORM _cleanup();
+    perform public.piggly_branch($PIGGLY$c69a720bad247e59$PIGGLY$);RETURN;
+END;

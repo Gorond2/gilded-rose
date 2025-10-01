@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_tablespaceprivs( $2, $1::TEXT );
+BEGIN
+    perform public.piggly_branch($PIGGLY$dde0c34bf0893eb3$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$989af0ae713fb24d$PIGGLY$, (grants[1] = 'undefined_tablespace')) THEN
+        perform public.piggly_branch($PIGGLY$872e5d15d1be2cde$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$d930826e3678d54e$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Tablespace ' || quote_ident($1) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$32c38e9d7a016a5b$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$8f3588fa1fc7bbf0$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$fadafaa02c8bf306$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$282546a94ab7ddaa$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

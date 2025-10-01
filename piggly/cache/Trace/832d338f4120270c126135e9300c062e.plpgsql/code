@@ -1,0 +1,18 @@
+DECLARE
+    res  BOOLEAN := FALSE;
+    rec  RECORD;
+BEGIN
+    -- Find extra records.
+    perform public.piggly_branch($PIGGLY$11ec380b5afe3759$PIGGLY$);
+    FOR rec in EXECUTE _query($1) LOOP
+        perform public.piggly_cond($PIGGLY$4032c232684446b7$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$22d48f0ac993478b$PIGGLY$);
+        res := TRUE;
+        perform public.piggly_branch($PIGGLY$6d5352678f15a235$PIGGLY$);EXIT;
+    
+        perform public.piggly_signal($PIGGLY$4032c232684446b7$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$4032c232684446b7$PIGGLY$, false);
+
+    perform public.piggly_branch($PIGGLY$5c77d34e3d05a0c5$PIGGLY$);RETURN ok(res, $2);
+END;

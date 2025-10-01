@@ -1,0 +1,15 @@
+DECLARE
+    query          TEXT := _query($1);
+    expected_avg   ALIAS FOR $2;
+    within         ALIAS FOR $3;
+    iterations     ALIAS FOR $4;
+    descr          ALIAS FOR $5;
+    avg_time       NUMERIC;
+BEGIN
+  perform public.piggly_branch($PIGGLY$d77ea0ffe6cc8615$PIGGLY$);
+  SELECT avg(a_time) FROM _time_trials(query, iterations, 0.8) t1 INTO avg_time;
+  IF public.piggly_cond($PIGGLY$c83dacf46c33bfba$PIGGLY$, (abs(avg_time - expected_avg) < within)) THEN perform public.piggly_branch($PIGGLY$6763d3485dbb94a2$PIGGLY$);perform public.piggly_branch($PIGGLY$80ac8c6274221003$PIGGLY$);RETURN ok(TRUE, descr); END IF;
+  perform public.piggly_branch($PIGGLY$2ee7a685d4a2eb35$PIGGLY$);RETURN ok(FALSE, descr) || E'\n' || diag(' average runtime: ' || avg_time || ' ms'
+     || E'\n desired average: ' || expected_avg || ' +/- ' || within || ' ms'
+    );
+END;

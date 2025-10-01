@@ -1,0 +1,38 @@
+DECLARE
+    rcount INTEGER;
+BEGIN
+    perform public.piggly_branch($PIGGLY$4a3044aa3f13f208$PIGGLY$);
+    BEGIN
+        perform public.piggly_branch($PIGGLY$fa12238051d95c7f$PIGGLY$);
+        EXECUTE '
+            CREATE TEMP SEQUENCE __tcache___id_seq;
+            CREATE TEMP TABLE __tcache__ (
+                id    INTEGER NOT NULL DEFAULT nextval(''__tcache___id_seq''),
+                label TEXT    NOT NULL,
+                value INTEGER NOT NULL,
+                note  TEXT    NOT NULL DEFAULT ''''
+            );
+            CREATE UNIQUE INDEX __tcache___key ON __tcache__(id);
+            GRANT ALL ON TABLE __tcache__ TO PUBLIC;
+            GRANT ALL ON TABLE __tcache___id_seq TO PUBLIC;
+
+            CREATE TEMP SEQUENCE __tresults___numb_seq;
+            GRANT ALL ON TABLE __tresults___numb_seq TO PUBLIC;
+        ';
+
+    EXCEPTION WHEN duplicate_table THEN
+        -- Raise an exception if there's already a plan.
+        perform public.piggly_branch($PIGGLY$c6c4bcc7870e5915$PIGGLY$);
+        EXECUTE 'SELECT TRUE FROM __tcache__ WHERE label = ''plan''';
+      GET DIAGNOSTICS rcount = ROW_COUNT;
+        IF public.piggly_cond($PIGGLY$99b59e01847edc94$PIGGLY$, (rcount > 0)) THEN
+           perform public.piggly_branch($PIGGLY$24d85160af92dc25$PIGGLY$);
+           perform public.piggly_branch($PIGGLY$fc000c83353ac93e$PIGGLY$);RAISE EXCEPTION 'You tried to plan twice!';
+        END IF;
+    END;
+
+    -- Save the plan and return.
+    PERFORM _set('plan', $1 );
+    PERFORM _set('failed', 0 );
+    perform public.piggly_branch($PIGGLY$47a94eb7772d4962$PIGGLY$);RETURN '1..' || $1;
+END;

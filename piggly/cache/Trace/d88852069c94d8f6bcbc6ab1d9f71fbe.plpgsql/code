@@ -1,0 +1,17 @@
+DECLARE
+    grants TEXT[] := _get_server_privs( $2, $1::TEXT );
+BEGIN
+    perform public.piggly_branch($PIGGLY$0b73d1eb5c0627eb$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$d37da6b4faf42459$PIGGLY$, (grants[1] = 'undefined_server')) THEN
+        perform public.piggly_branch($PIGGLY$fd57d79522bca1f7$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$64ec7b69a5360af1$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Server ' || quote_ident($1) || ' does not exist'
+        );
+    ELSIF public.piggly_cond($PIGGLY$ee3301fcd361906d$PIGGLY$, (grants[1] = 'undefined_role')) THEN
+        perform public.piggly_branch($PIGGLY$9af6f3aa9c46ede5$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$a742eb7c1e0524e8$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            '    Role ' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+    perform public.piggly_branch($PIGGLY$546d8798c71c64bf$PIGGLY$);RETURN _assets_are('privileges', grants, $3, $4);
+END;

@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_tablespace_owner($1);
+BEGIN
+    -- Make sure the tablespace exists.
+    perform public.piggly_branch($PIGGLY$52a16e5944831f64$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$794f2af042775959$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$9c18f2f8a99798fb$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$952b93dba7560e79$PIGGLY$);RETURN ok(FALSE, $3) || E'\n' || diag(
+            E'    Tablespace ' || quote_ident($1) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$61fecc0c20da10f3$PIGGLY$);RETURN is(owner, $2, $3);
+END;

@@ -1,0 +1,7 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$67f92bed50976b7d$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$a5c70fb40ce12045$PIGGLY$);RETURN array_to_string($1::regtype[], ',');
+EXCEPTION WHEN undefined_object THEN
+    perform public.piggly_branch($PIGGLY$02dad78573634736$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$7e001b7eae68e2d8$PIGGLY$);RETURN array_to_string($1, ',');
+END;

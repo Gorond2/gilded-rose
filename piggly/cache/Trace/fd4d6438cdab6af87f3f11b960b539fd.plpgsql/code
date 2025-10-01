@@ -1,0 +1,12 @@
+DECLARE
+    result BOOLEAN;
+    output TEXT;
+BEGIN
+    perform public.piggly_branch($PIGGLY$3b3b4cee4a6ccfcc$PIGGLY$);
+    result := $1 IS DISTINCT FROM $2;
+    output := ok( result, $3 );
+    perform public.piggly_branch($PIGGLY$b701a37ac429d8c6$PIGGLY$);RETURN output || CASE result WHEN TRUE THEN '' ELSE E'\n' || diag(
+           '        have: ' || COALESCE( $1::text, 'NULL' ) ||
+        E'\n        want: anything else'
+    ) END;
+END;

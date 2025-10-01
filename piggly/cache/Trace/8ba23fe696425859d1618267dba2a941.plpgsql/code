@@ -1,0 +1,15 @@
+DECLARE
+    pgversion INTEGER := pg_version_num();
+BEGIN
+    perform public.piggly_branch($PIGGLY$9f5ec8ab92dda189$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$28b940e3619e6de3$PIGGLY$, (pgversion < 80200)) THEN perform public.piggly_branch($PIGGLY$fd1a53bb43e40f10$PIGGLY$);perform public.piggly_branch($PIGGLY$221ef5127dbbf041$PIGGLY$);RETURN ARRAY[
+        'DELETE', 'INSERT', 'REFERENCES', 'RULE', 'SELECT', 'TRIGGER', 'UPDATE'
+    ];
+    ELSIF public.piggly_cond($PIGGLY$870f2c3f247381ee$PIGGLY$, (pgversion < 80400)) THEN perform public.piggly_branch($PIGGLY$17b7848a0c4c2225$PIGGLY$);perform public.piggly_branch($PIGGLY$5f5bd309fa2016c4$PIGGLY$);RETURN ARRAY[
+        'DELETE', 'INSERT', 'REFERENCES', 'SELECT', 'TRIGGER', 'UPDATE'
+    ];
+    ELSE perform public.piggly_branch($PIGGLY$e139670d3f1e0fc9$PIGGLY$);perform public.piggly_branch($PIGGLY$a8ad8157cf766a2d$PIGGLY$);RETURN ARRAY[
+        'DELETE', 'INSERT', 'REFERENCES', 'SELECT', 'TRIGGER', 'TRUNCATE', 'UPDATE'
+    ];
+    END IF;
+END;

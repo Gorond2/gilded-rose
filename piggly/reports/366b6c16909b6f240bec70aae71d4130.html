@@ -1,0 +1,285 @@
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Code Coverage: public._runner</title><meta charset="utf-8"/><link rel="stylesheet" type="text/css" href="piggly.css"/><script type="text/javascript" src="highlight.js"><!-- --></script></head><body><div class="header"><p class="summary">public._runner</p><table class="summary sortable"><tr><th>Blocks</th><th>Loops</th><th>Branches</th><th>Block Coverage</th><th>Loop Coverage</th><th>Branch Coverage</th></tr><tr class="even"><td class="count">35</td><td class="count">7</td><td class="count">5</td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td><td class="pct"><table align="center"><tr><td class="num">0.00%&nbsp;</td><td class="graph"><table align="right" class="graph low"><tr><td class="covered" width="0"/><td class="uncovered" width="50"/></tr></table></td></tr></table></td></tr></table></div><div class="container"><div class="listing"><table><tr><td class="signature">&nbsp;</td><td class="signature"><span class='tK'>CREATE FUNCTION</span> <b><span class='tI'>public._runner</span></b> ( <span class='tK'>IN</span> <span class='tD'>text[]</span>, <span class='tK'>IN</span> <span class='tD'>text[]</span>, <span class='tK'>IN</span> <span class='tD'>text[]</span>, <span class='tK'>IN</span> <span class='tD'>text[]</span>, <span class='tK'>IN</span> <span class='tD'>text[]</span> )
+<span class='tK'>RETURNS SETOF</span> <span class='tD'>text</span>
+  <span class='tK'>VOLATILE</span></td></tr><tr><td class="lines"><a href="#L1" id="L1">1</a>
+<a href="#L2" id="L2">2</a>
+<a href="#L3" id="L3">3</a>
+<a href="#L4" id="L4">4</a>
+<a href="#L5" id="L5">5</a>
+<a href="#L6" id="L6">6</a>
+<a href="#L7" id="L7">7</a>
+<a href="#L8" id="L8">8</a>
+<a href="#L9" id="L9">9</a>
+<a href="#L10" id="L10">10</a>
+<a href="#L11" id="L11">11</a>
+<a href="#L12" id="L12">12</a>
+<a href="#L13" id="L13">13</a>
+<a href="#L14" id="L14">14</a>
+<a href="#L15" id="L15">15</a>
+<a href="#L16" id="L16">16</a>
+<a href="#L17" id="L17">17</a>
+<a href="#L18" id="L18">18</a>
+<a href="#L19" id="L19">19</a>
+<a href="#L20" id="L20">20</a>
+<a href="#L21" id="L21">21</a>
+<a href="#L22" id="L22">22</a>
+<a href="#L23" id="L23">23</a>
+<a href="#L24" id="L24">24</a>
+<a href="#L25" id="L25">25</a>
+<a href="#L26" id="L26">26</a>
+<a href="#L27" id="L27">27</a>
+<a href="#L28" id="L28">28</a>
+<a href="#L29" id="L29">29</a>
+<a href="#L30" id="L30">30</a>
+<a href="#L31" id="L31">31</a>
+<a href="#L32" id="L32">32</a>
+<a href="#L33" id="L33">33</a>
+<a href="#L34" id="L34">34</a>
+<a href="#L35" id="L35">35</a>
+<a href="#L36" id="L36">36</a>
+<a href="#L37" id="L37">37</a>
+<a href="#L38" id="L38">38</a>
+<a href="#L39" id="L39">39</a>
+<a href="#L40" id="L40">40</a>
+<a href="#L41" id="L41">41</a>
+<a href="#L42" id="L42">42</a>
+<a href="#L43" id="L43">43</a>
+<a href="#L44" id="L44">44</a>
+<a href="#L45" id="L45">45</a>
+<a href="#L46" id="L46">46</a>
+<a href="#L47" id="L47">47</a>
+<a href="#L48" id="L48">48</a>
+<a href="#L49" id="L49">49</a>
+<a href="#L50" id="L50">50</a>
+<a href="#L51" id="L51">51</a>
+<a href="#L52" id="L52">52</a>
+<a href="#L53" id="L53">53</a>
+<a href="#L54" id="L54">54</a>
+<a href="#L55" id="L55">55</a>
+<a href="#L56" id="L56">56</a>
+<a href="#L57" id="L57">57</a>
+<a href="#L58" id="L58">58</a>
+<a href="#L59" id="L59">59</a>
+<a href="#L60" id="L60">60</a>
+<a href="#L61" id="L61">61</a>
+<a href="#L62" id="L62">62</a>
+<a href="#L63" id="L63">63</a>
+<a href="#L64" id="L64">64</a>
+<a href="#L65" id="L65">65</a>
+<a href="#L66" id="L66">66</a>
+<a href="#L67" id="L67">67</a>
+<a href="#L68" id="L68">68</a>
+<a href="#L69" id="L69">69</a>
+<a href="#L70" id="L70">70</a>
+<a href="#L71" id="L71">71</a>
+<a href="#L72" id="L72">72</a>
+<a href="#L73" id="L73">73</a>
+<a href="#L74" id="L74">74</a>
+<a href="#L75" id="L75">75</a>
+<a href="#L76" id="L76">76</a>
+<a href="#L77" id="L77">77</a>
+<a href="#L78" id="L78">78</a>
+<a href="#L79" id="L79">79</a>
+<a href="#L80" id="L80">80</a>
+<a href="#L81" id="L81">81</a>
+<a href="#L82" id="L82">82</a>
+<a href="#L83" id="L83">83</a>
+<a href="#L84" id="L84">84</a>
+<a href="#L85" id="L85">85</a>
+<a href="#L86" id="L86">86</a>
+<a href="#L87" id="L87">87</a>
+<a href="#L88" id="L88">88</a>
+<a href="#L89" id="L89">89</a>
+<a href="#L90" id="L90">90</a>
+<a href="#L91" id="L91">91</a>
+<a href="#L92" id="L92">92</a>
+<a href="#L93" id="L93">93</a>
+<a href="#L94" id="L94">94</a>
+<a href="#L95" id="L95">95</a>
+<a href="#L96" id="L96">96</a>
+<a href="#L97" id="L97">97</a>
+<a href="#L98" id="L98">98</a>
+<a href="#L99" id="L99">99</a>
+<a href="#L100" id="L100">100</a>
+<a href="#L101" id="L101">101</a>
+<a href="#L102" id="L102">102</a>
+<a href="#L103" id="L103">103</a>
+<a href="#L104" id="L104">104</a>
+<a href="#L105" id="L105">105</a>
+<a href="#L106" id="L106">106</a>
+<a href="#L107" id="L107">107</a>
+<a href="#L108" id="L108">108</a>
+<a href="#L109" id="L109">109</a>
+<a href="#L110" id="L110">110</a>
+<a href="#L111" id="L111">111</a>
+<a href="#L112" id="L112">112</a>
+<a href="#L113" id="L113">113</a>
+<a href="#L114" id="L114">114</a>
+<a href="#L115" id="L115">115</a>
+<a href="#L116" id="L116">116</a>
+<a href="#L117" id="L117">117</a>
+<a href="#L118" id="L118">118</a>
+<a href="#L119" id="L119">119</a>
+<a href="#L120" id="L120">120</a>
+<a href="#L121" id="L121">121</a>
+<a href="#L122" id="L122">122</a>
+<a href="#L123" id="L123">123</a>
+<a href="#L124" id="L124">124</a>
+<a href="#L125" id="L125">125</a>
+<a href="#L126" id="L126">126</a>
+<a href="#L127" id="L127">127</a>
+<a href="#L128" id="L128">128</a>
+<a href="#L129" id="L129">129</a>
+<a href="#L130" id="L130">130</a>
+<a href="#L131" id="L131">131</a>
+<a href="#L132" id="L132">132</a>
+<a href="#L133" id="L133">133</a>
+<a href="#L134" id="L134">134</a>
+<a href="#L135" id="L135">135</a>
+<a href="#L136" id="L136">136</a>
+<a href="#L137" id="L137">137</a>
+<a href="#L138" id="L138">138</a>
+<a href="#L139" id="L139">139</a>
+<a href="#L140" id="L140">140</a>
+<a href="#L141" id="L141">141</a>
+<a href="#L142" id="L142">142</a></td><td class="code"><span class="tK">DECLARE</span>
+    <span class="tI">startup</span>  <span class="tD">ALIAS FOR $1</span>;
+    <span class="tI">shutdown</span> <span class="tD">ALIAS FOR $2</span>;
+    <span class="tI">setup</span>    <span class="tD">ALIAS FOR $3</span>;
+    <span class="tI">teardown</span> <span class="tD">ALIAS FOR $4</span>;
+    <span class="tI">tests</span>    <span class="tD">ALIAS FOR $5</span>;
+    <span class="tI">tap</span>      <span class="tD">TEXT</span>;
+    <span class="tI">tfaild</span>   <span class="tD">INTEGER</span> <span class="tK">:=</span> 0;
+    <span class="tI">ffaild</span>   <span class="tD">INTEGER</span> <span class="tK">:=</span> 0;
+    <span class="tI">tnumb</span>    <span class="tD">INTEGER</span> <span class="tK">:=</span> 0;
+    <span class="tI">fnumb</span>    <span class="tD">INTEGER</span> <span class="tK">:=</span> 0;
+    <span class="tI">tok</span>      <span class="tD">BOOLEAN</span> <span class="tK">:=</span> TRUE;
+<span class="tK">BEGIN</span>
+    <span class="c0" id="Tbd4d7225015ecbc8" title="never evaluated"><span class="tK">BEGIN</span>
+        <span class="tC">-- No plan support.
+</span>        <span class="c0" id="Tf523403089271c54" title="never evaluated"><span class="tK">PERFORM</span> * FROM no_plan();
+        <span class="tK">FOR</span> <span class="tI">tap</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="T511ebdb9af7ca3a0" title="never evaluated"><span class="tK">SELECT</span> * FROM _runem(startup, false) </span><span class="tK">LOOP</span> <span class="c0" id="T9b46210b0881d796" title="never evaluated"><span class="c0" id="T372a83abb703e8d8" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> tap</span>; </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+    </span><span class="tK">EXCEPTION</span>
+        <span class="tC">-- Catch all exceptions and simply rethrow custom exceptions. This
+</span>        <span class="tC">-- will roll back everything in the above block.
+</span>        <span class="tK">WHEN</span> raise_exception <span class="tK">THEN</span> <span class="c0" id="T8483bad587cb6c42" title="never evaluated"><span class="c0" id="T12d378d721215215" title="never evaluated"><span class="tK">RAISE</span> <span class="tK">EXCEPTION</span> <span class="tS">'%'</span>, SQLERRM</span>;
+    </span><span class="tK">END</span>;
+
+    <span class="tC">-- Record how startup tests have failed.
+</span>    <span class="tI">tfaild</span> <span class="tK">:=</span> num_failed();
+
+    <span class="tK">FOR</span> <span class="tI">i</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="T9074747581d7fc98" title="never evaluated">1..COALESCE(array_upper(tests, 1), 0) </span><span class="tK">LOOP</span>
+
+        <span class="tC">-- What subtest are we running?
+</span>        <span class="c0" id="T365f69504358ebe6" title="never evaluated"><span class="c0" id="Ta464d9255af7d9d3" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> diag_test_name(<span class="tS">'Subtest: '</span> || tests[i])</span>;
+
+        <span class="tC">-- Reset the results.
+</span>        <span class="tI">tok</span> <span class="tK">:=</span> TRUE;
+        <span class="tI">tnumb</span> <span class="tK">:=</span> COALESCE(_get(<span class="tS">'curr_test'</span>), 0);
+
+        <span class="tK">IF</span> <span class="b00" id="T574ae62d6624803b" title="never evaluated">tnumb &gt; 0 </span><span class="tK">THEN</span>
+            <span class="c0" id="Tf2f94afd30bbd183" title="never evaluated"><span class="tK">EXECUTE</span> <span class="tS">'ALTER SEQUENCE __tresults___numb_seq RESTART WITH 1'</span>;
+            <span class="tK">PERFORM</span> _set(<span class="tS">'curr_test'</span>, 0);
+            <span class="tK">PERFORM</span> _set(<span class="tS">'failed'</span>, 0);
+        </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+        <span class="tK">DECLARE</span>
+            <span class="tI">errstate</span> <span class="tD">text</span>;
+            <span class="tI">errmsg</span>   <span class="tD">text</span>;
+            <span class="tI">detail</span>   <span class="tD">text</span>;
+            <span class="tI">hint</span>     <span class="tD">text</span>;
+            <span class="tI">context</span>  <span class="tD">text</span>;
+            <span class="tI">schname</span>  <span class="tD">text</span>;
+            <span class="tI">tabname</span>  <span class="tD">text</span>;
+            <span class="tI">colname</span>  <span class="tD">text</span>;
+            <span class="tI">chkname</span>  <span class="tD">text</span>;
+            <span class="tI">typname</span>  <span class="tD">text</span>;
+        <span class="tK">BEGIN</span>
+            <span class="c0" id="Tc22e44ce1ce230b8" title="never evaluated"><span class="tK">BEGIN</span>
+                <span class="tC">-- Run the setup functions.
+</span>                <span class="c0" id="Ta50f62536009ea27" title="never evaluated"><span class="tK">FOR</span> <span class="tI">tap</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="Tff590f7f7496ba53" title="never evaluated"><span class="tK">SELECT</span> * FROM _runem(setup, false) </span><span class="tK">LOOP</span>
+                    <span class="c0" id="T6528dad2bab9320a" title="never evaluated"><span class="c0" id="T2bca44e5b4101379" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> regexp_replace(tap, <span class="tS">'^'</span>, <span class="tS">'    '</span>, <span class="tS">'gn'</span>)</span>;
+                </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+                <span class="tC">-- Run the actual test function.
+</span>                <span class="tK">FOR</span> <span class="tI">tap</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="Tfbb6c2c4cb2fb7c6" title="never evaluated"><span class="tK">EXECUTE</span> <span class="tS">'SELECT * FROM '</span> || tests[i] || <span class="tS">'()'</span> </span><span class="tK">LOOP</span>
+                    <span class="c0" id="T86c8428cd43d47d6" title="never evaluated"><span class="c0" id="T68f6a90506f67494" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> regexp_replace(tap, <span class="tS">'^'</span>, <span class="tS">'    '</span>, <span class="tS">'gn'</span>)</span>;
+                </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+                <span class="tC">-- Run the teardown functions.
+</span>                <span class="tK">FOR</span> <span class="tI">tap</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="Td5ba037fdcef0cf8" title="never evaluated"><span class="tK">SELECT</span> * FROM _runem(teardown, false) </span><span class="tK">LOOP</span>
+                    <span class="c0" id="Tab0ae0cf18c614e9" title="never evaluated"><span class="c0" id="T3d2bfecdb74e13f3" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> regexp_replace(tap, <span class="tS">'^'</span>, <span class="tS">'    '</span>, <span class="tS">'gn'</span>)</span>;
+                </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+                <span class="tC">-- Emit the plan.
+</span>                <span class="tI">fnumb</span> <span class="tK">:=</span> COALESCE(_get(<span class="tS">'curr_test'</span>), 0);
+                <span class="c0" id="Tcf00860715ca6672" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> <span class="tS">'    1..'</span> || fnumb</span>;
+
+                <span class="tC">-- Emit any error messages.
+</span>                <span class="tK">IF</span> <span class="b00" id="T34bf30774336e801" title="never evaluated">fnumb = 0 </span><span class="tK">THEN</span>
+                    <span class="c0" id="T16731ac74419681c" title="never evaluated"><span class="c0" id="T1edfddcf5f6c4da6" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> <span class="tS">'    # No tests run!'</span></span>;
+                    <span class="tI">tok</span> <span class="tK">=</span> false;
+                </span><span class="tK">ELSE</span>
+                    <span class="tC">-- Report failures.
+</span>                    <span class="c0" id="T35d126c70d86d5fe" title="never evaluated"><span class="tI">ffaild</span> <span class="tK">:=</span> num_failed();
+                    <span class="tK">IF</span> <span class="b00" id="T21a6166d4ac482c9" title="never evaluated">ffaild &gt; 0 </span><span class="tK">THEN</span>
+                        <span class="c0" id="T3d615d533f61ce71" title="never evaluated"><span class="tI">tok</span> <span class="tK">:=</span> FALSE;
+                        <span class="c0" id="Tde3e9de5dcde9fb9" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> <span class="tS">'    '</span> || diag(
+                            <span class="tS">'Looks like you failed '</span> || ffaild || <span class="tS">' test'</span> ||
+                             CASE ffaild WHEN 1 THEN <span class="tS">''</span> ELSE <span class="tS">'s'</span> END
+                             || <span class="tS">' of '</span> || fnumb
+                        )</span>;
+                    </span><span class="tK">END</span> <span class="tK">IF</span>;
+                </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+            </span><span class="tK">EXCEPTION</span> <span class="tK">WHEN</span> OTHERS <span class="tK">THEN</span>
+                <span class="tC">-- Something went wrong. Record that fact.
+</span>                <span class="c0" id="Tef626ea760d88f53" title="never evaluated"><span class="tI">errstate</span> <span class="tK">:=</span> SQLSTATE;
+                <span class="tI">errmsg</span> <span class="tK">:=</span> SQLERRM;
+                <span class="tK">GET</span> <span class="tK">STACKED</span> <span class="tK">DIAGNOSTICS</span>
+                    detail  = PG_EXCEPTION_DETAIL,
+                    hint    = PG_EXCEPTION_HINT,
+                    context = PG_EXCEPTION_CONTEXT,
+                    schname = SCHEMA_NAME,
+                    tabname = TABLE_NAME,
+                    colname = COLUMN_NAME,
+                    chkname = CONSTRAINT_NAME,
+                    typname = PG_DATATYPE_NAME;
+            </span><span class="tK">END</span>;
+
+            <span class="tC">-- Always raise an exception to rollback any changes.
+</span>            <span class="c0" id="T3917993536f21ff4" title="never evaluated"><span class="tK">RAISE</span> <span class="tK">EXCEPTION</span> <span class="tS">'__TAP_ROLLBACK__'</span></span>;
+
+        </span><span class="tK">EXCEPTION</span> <span class="tK">WHEN</span> raise_exception <span class="tK">THEN</span>
+            <span class="c0" id="Tc30414d7577cb1de" title="never evaluated"><span class="tK">IF</span> <span class="b00" id="T2f26f473b3fbb545" title="never evaluated">errmsg IS NOT NULL </span><span class="tK">THEN</span>
+                <span class="tC">-- Something went wrong. Emit the error message.
+</span>                <span class="c0" id="T9470707f7169f6fe" title="never evaluated"><span class="tI">tok</span> <span class="tK">:=</span> FALSE;
+               <span class="c0" id="T909b26bb518b97af" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> regexp_replace( diag(<span class="tS">'Test died: '</span> || _error_diag(
+                   errstate, errmsg, detail, hint, context, schname, tabname, colname, chkname, typname
+               )), <span class="tS">'^'</span>, <span class="tS">'    '</span>, <span class="tS">'gn'</span>)</span>;
+                <span class="tI">errmsg</span> <span class="tK">:=</span> NULL;
+            </span><span class="tK">END</span> <span class="tK">IF</span>;
+        </span><span class="tK">END</span>;
+
+        <span class="tC">-- Restore the sequence.
+</span>        <span class="tK">EXECUTE</span> <span class="tS">'ALTER SEQUENCE __tresults___numb_seq RESTART WITH '</span> || tnumb + 1;
+        <span class="tK">PERFORM</span> _set(<span class="tS">'curr_test'</span>, tnumb);
+        <span class="tK">PERFORM</span> _set(<span class="tS">'failed'</span>, tfaild);
+
+        <span class="tC">-- Record this test.
+</span>        <span class="c0" id="T2126aca9f9d44618" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> ok(tok, tests[i])</span>;
+        <span class="tK">IF</span> <span class="b00" id="T46053cab914dafcb" title="never evaluated">NOT tok </span><span class="tK">THEN</span> <span class="c0" id="T71f24efe132862e6" title="never evaluated"><span class="tI">tfaild</span> <span class="tK">:=</span> tfaild + 1; </span><span class="tK">END</span> <span class="tK">IF</span>;
+
+    </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+    <span class="tC">-- Run the shutdown functions.
+</span>    <span class="tK">FOR</span> <span class="tI">tap</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="T8b4879273beebbb7" title="never evaluated"><span class="tK">SELECT</span> * FROM _runem(shutdown, false) </span><span class="tK">LOOP</span> <span class="c0" id="T8c70819f3028b658" title="never evaluated"><span class="c0" id="T0505703375ad7e89" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> tap</span>; </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+    <span class="tC">-- Finish up.
+</span>    <span class="tK">FOR</span> <span class="tI">tap</span> <span class="tK">IN</span> <span class="l[0, 0, 0, 0]" id="Tfa7e8b608d9ef3a5" title="never evaluated"><span class="tK">SELECT</span> * FROM _finish( COALESCE(_get(<span class="tS">'curr_test'</span>), 0), 0, tfaild ) </span><span class="tK">LOOP</span>
+        <span class="c0" id="T6fa0c7e5d71c79d5" title="never evaluated"><span class="c0" id="T5f564e2d0b836a19" title="never evaluated"><span class="tK">RETURN</span> <span class="tK">NEXT</span> tap</span>;
+    </span><span class="tK">END</span> <span class="tK">LOOP</span>;
+
+    <span class="tC">-- Clean up and return.
+</span>    <span class="tK">PERFORM</span> _cleanup();
+    <span class="c0" id="Tc69a720bad247e59" title="never evaluated"><span class="tK">RETURN</span></span>;
+</span><span class="tK">END</span>;</td></tr></table></div><div class="toc"><strong>Notes</strong><ol><li class="block"><a href="#Tbd4d7225015ecbc8" onMouseOver="highlight('Tbd4d7225015ecbc8')">never evaluated</a></li><li class="block"><a href="#Tf523403089271c54" onMouseOver="highlight('Tf523403089271c54')">never evaluated</a></li><li class="block"><a href="#T9b46210b0881d796" onMouseOver="highlight('T9b46210b0881d796')">never evaluated</a></li><li class="loop"><a href="#T511ebdb9af7ca3a0" onMouseOver="highlight('T511ebdb9af7ca3a0')">never evaluated</a></li><li class="block"><a href="#T372a83abb703e8d8" onMouseOver="highlight('T372a83abb703e8d8')">never evaluated</a></li><li class="block"><a href="#T8483bad587cb6c42" onMouseOver="highlight('T8483bad587cb6c42')">never evaluated</a></li><li class="block"><a href="#T12d378d721215215" onMouseOver="highlight('T12d378d721215215')">never evaluated</a></li><li class="block"><a href="#T365f69504358ebe6" onMouseOver="highlight('T365f69504358ebe6')">never evaluated</a></li><li class="loop"><a href="#T9074747581d7fc98" onMouseOver="highlight('T9074747581d7fc98')">never evaluated</a></li><li class="block"><a href="#Ta464d9255af7d9d3" onMouseOver="highlight('Ta464d9255af7d9d3')">never evaluated</a></li><li class="branch"><a href="#T574ae62d6624803b" onMouseOver="highlight('T574ae62d6624803b')">never evaluated</a></li><li class="block"><a href="#Tf2f94afd30bbd183" onMouseOver="highlight('Tf2f94afd30bbd183')">never evaluated</a></li><li class="block"><a href="#Tc22e44ce1ce230b8" onMouseOver="highlight('Tc22e44ce1ce230b8')">never evaluated</a></li><li class="block"><a href="#Ta50f62536009ea27" onMouseOver="highlight('Ta50f62536009ea27')">never evaluated</a></li><li class="block"><a href="#T6528dad2bab9320a" onMouseOver="highlight('T6528dad2bab9320a')">never evaluated</a></li><li class="loop"><a href="#Tff590f7f7496ba53" onMouseOver="highlight('Tff590f7f7496ba53')">never evaluated</a></li><li class="block"><a href="#T2bca44e5b4101379" onMouseOver="highlight('T2bca44e5b4101379')">never evaluated</a></li><li class="block"><a href="#T86c8428cd43d47d6" onMouseOver="highlight('T86c8428cd43d47d6')">never evaluated</a></li><li class="loop"><a href="#Tfbb6c2c4cb2fb7c6" onMouseOver="highlight('Tfbb6c2c4cb2fb7c6')">never evaluated</a></li><li class="block"><a href="#T68f6a90506f67494" onMouseOver="highlight('T68f6a90506f67494')">never evaluated</a></li><li class="block"><a href="#Tab0ae0cf18c614e9" onMouseOver="highlight('Tab0ae0cf18c614e9')">never evaluated</a></li><li class="loop"><a href="#Td5ba037fdcef0cf8" onMouseOver="highlight('Td5ba037fdcef0cf8')">never evaluated</a></li><li class="block"><a href="#T3d2bfecdb74e13f3" onMouseOver="highlight('T3d2bfecdb74e13f3')">never evaluated</a></li><li class="block"><a href="#Tcf00860715ca6672" onMouseOver="highlight('Tcf00860715ca6672')">never evaluated</a></li><li class="branch"><a href="#T34bf30774336e801" onMouseOver="highlight('T34bf30774336e801')">never evaluated</a></li><li class="block"><a href="#T16731ac74419681c" onMouseOver="highlight('T16731ac74419681c')">never evaluated</a></li><li class="block"><a href="#T1edfddcf5f6c4da6" onMouseOver="highlight('T1edfddcf5f6c4da6')">never evaluated</a></li><li class="block"><a href="#T35d126c70d86d5fe" onMouseOver="highlight('T35d126c70d86d5fe')">never evaluated</a></li><li class="branch"><a href="#T21a6166d4ac482c9" onMouseOver="highlight('T21a6166d4ac482c9')">never evaluated</a></li><li class="block"><a href="#T3d615d533f61ce71" onMouseOver="highlight('T3d615d533f61ce71')">never evaluated</a></li><li class="block"><a href="#Tde3e9de5dcde9fb9" onMouseOver="highlight('Tde3e9de5dcde9fb9')">never evaluated</a></li><li class="block"><a href="#Tef626ea760d88f53" onMouseOver="highlight('Tef626ea760d88f53')">never evaluated</a></li><li class="block"><a href="#T3917993536f21ff4" onMouseOver="highlight('T3917993536f21ff4')">never evaluated</a></li><li class="block"><a href="#Tc30414d7577cb1de" onMouseOver="highlight('Tc30414d7577cb1de')">never evaluated</a></li><li class="branch"><a href="#T2f26f473b3fbb545" onMouseOver="highlight('T2f26f473b3fbb545')">never evaluated</a></li><li class="block"><a href="#T9470707f7169f6fe" onMouseOver="highlight('T9470707f7169f6fe')">never evaluated</a></li><li class="block"><a href="#T909b26bb518b97af" onMouseOver="highlight('T909b26bb518b97af')">never evaluated</a></li><li class="block"><a href="#T2126aca9f9d44618" onMouseOver="highlight('T2126aca9f9d44618')">never evaluated</a></li><li class="branch"><a href="#T46053cab914dafcb" onMouseOver="highlight('T46053cab914dafcb')">never evaluated</a></li><li class="block"><a href="#T71f24efe132862e6" onMouseOver="highlight('T71f24efe132862e6')">never evaluated</a></li><li class="block"><a href="#T8c70819f3028b658" onMouseOver="highlight('T8c70819f3028b658')">never evaluated</a></li><li class="loop"><a href="#T8b4879273beebbb7" onMouseOver="highlight('T8b4879273beebbb7')">never evaluated</a></li><li class="block"><a href="#T0505703375ad7e89" onMouseOver="highlight('T0505703375ad7e89')">never evaluated</a></li><li class="block"><a href="#T6fa0c7e5d71c79d5" onMouseOver="highlight('T6fa0c7e5d71c79d5')">never evaluated</a></li><li class="loop"><a href="#Tfa7e8b608d9ef3a5" onMouseOver="highlight('Tfa7e8b608d9ef3a5')">never evaluated</a></li><li class="block"><a href="#T5f564e2d0b836a19" onMouseOver="highlight('T5f564e2d0b836a19')">never evaluated</a></li><li class="block"><a href="#Tc69a720bad247e59" onMouseOver="highlight('Tc69a720bad247e59')">never evaluated</a></li></ol></div></div><div class="timestamp">Generated by piggly 2.3.1 at October 01, 2025 15:52 UTC</div><a href="index.html" class="return">Return to index</a></body></html>

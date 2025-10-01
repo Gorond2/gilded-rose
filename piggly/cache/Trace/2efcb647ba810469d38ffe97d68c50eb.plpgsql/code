@@ -1,0 +1,32 @@
+DECLARE
+    privs  TEXT[] := ARRAY['SELECT', 'UPDATE', 'USAGE'];
+    grants TEXT[] := '{}';
+BEGIN
+    perform public.piggly_branch($PIGGLY$13aa6d6b12550941$PIGGLY$);
+    FOR i IN 1..array_upper(privs, 1) LOOP
+        perform public.piggly_cond($PIGGLY$a46fbc3de6c2a914$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$bd66d5da2d62aa09$PIGGLY$);
+        BEGIN
+            perform public.piggly_branch($PIGGLY$d8f26c0804618aa5$PIGGLY$);
+            IF public.piggly_cond($PIGGLY$90486aaaaf7d45c5$PIGGLY$, (pg_catalog.has_sequence_privilege($1, $2, privs[i]))) THEN
+                perform public.piggly_branch($PIGGLY$4c24a5fa45f01dd8$PIGGLY$);
+                grants := grants || privs[i];
+            END IF;
+        EXCEPTION WHEN undefined_table THEN
+            -- Not a valid sequence name.
+            perform public.piggly_branch($PIGGLY$26ea5615d84df385$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$476087b02f4915e5$PIGGLY$);RETURN '{undefined_table}';
+        WHEN undefined_object THEN
+            -- Not a valid role.
+            perform public.piggly_branch($PIGGLY$33b9165fcaae7cb6$PIGGLY$);
+            perform public.piggly_branch($PIGGLY$bfe00498a6e28348$PIGGLY$);RETURN '{undefined_role}';
+        WHEN invalid_parameter_value THEN
+            -- Not a valid permission on this version of PostgreSQL; ignore;
+        perform public.piggly_branch($PIGGLY$6d962dea22216562$PIGGLY$);
+        END;
+    
+        perform public.piggly_signal($PIGGLY$a46fbc3de6c2a914$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$a46fbc3de6c2a914$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$f2725430d0b5206f$PIGGLY$);RETURN grants;
+END;

@@ -1,0 +1,23 @@
+DECLARE
+    privs  TEXT[] := ARRAY['CREATE', 'USAGE'];
+    grants TEXT[] := '{}';
+BEGIN
+    perform public.piggly_branch($PIGGLY$c746d80fac098089$PIGGLY$);
+    FOR i IN 1..array_upper(privs, 1) LOOP
+        perform public.piggly_cond($PIGGLY$8a6cdd03d88f6ffc$PIGGLY$, true);
+        perform public.piggly_branch($PIGGLY$525e3d4e4e750149$PIGGLY$);
+        IF public.piggly_cond($PIGGLY$4e73f827a120829c$PIGGLY$, (pg_catalog.has_schema_privilege($1, $2, privs[i]))) THEN
+            perform public.piggly_branch($PIGGLY$a706a48cae8bf9a3$PIGGLY$);
+            grants := grants || privs[i];
+        END IF;
+    
+        perform public.piggly_signal($PIGGLY$8a6cdd03d88f6ffc$PIGGLY$, $PIGGLY$@$PIGGLY$);
+    END LOOP;
+perform public.piggly_cond($PIGGLY$8a6cdd03d88f6ffc$PIGGLY$, false);
+    perform public.piggly_branch($PIGGLY$d26ea710558063b7$PIGGLY$);RETURN grants;
+EXCEPTION
+    -- Not a valid schema name.
+    WHEN invalid_schema_name THEN perform public.piggly_branch($PIGGLY$99b0be9393e5c749$PIGGLY$);perform public.piggly_branch($PIGGLY$0643800b2f3d2c63$PIGGLY$);RETURN '{invalid_schema_name}';
+    -- Not a valid role.
+    WHEN undefined_object   THEN perform public.piggly_branch($PIGGLY$ed1a4d427b5b03a4$PIGGLY$);perform public.piggly_branch($PIGGLY$3ee4f680abd5b790$PIGGLY$);RETURN '{undefined_role}';
+END;

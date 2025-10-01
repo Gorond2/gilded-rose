@@ -1,0 +1,7 @@
+DECLARE
+    setof TEXT := substring($1 FROM '^setof[[:space:]]+');
+BEGIN
+    perform public.piggly_branch($PIGGLY$509568c8acc4935f$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$10a778c25c05a0d9$PIGGLY$, (setof IS NULL)) THEN perform public.piggly_branch($PIGGLY$f37d9a83c5fc5d9c$PIGGLY$);perform public.piggly_branch($PIGGLY$42131fb2248500ed$PIGGLY$);RETURN _typename($1); END IF;
+    perform public.piggly_branch($PIGGLY$f82e0bfdc33473a0$PIGGLY$);RETURN setof || _typename(substring($1 FROM char_length(setof)+1));
+END;

@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner('c'::char, $1, $2);
+BEGIN
+    -- Make sure the composite exists.
+    perform public.piggly_branch($PIGGLY$843fcef62fc11800$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$127a64d3e6523158$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$ec66ec63a32f3698$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$9e0456e725124b8c$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            E'    Composite type ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$49e79c52b20cfc0e$PIGGLY$);RETURN is(owner, $3, $4);
+END;

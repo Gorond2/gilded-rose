@@ -1,0 +1,14 @@
+DECLARE
+    owner NAME := _get_rel_owner($1, $2);
+BEGIN
+    -- Make sure the relation exists.
+    perform public.piggly_branch($PIGGLY$ba9b2f823b39f3c7$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$532027a4f8f010a6$PIGGLY$, (owner IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$077ff948ff4bbaee$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$eddb25135740bd53$PIGGLY$);RETURN ok(FALSE, $4) || E'\n' || diag(
+            E'    Relation ' || quote_ident($1) || '.' || quote_ident($2) || ' does not exist'
+        );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$0cd4909db86d6d63$PIGGLY$);RETURN is(owner, $3, $4);
+END;

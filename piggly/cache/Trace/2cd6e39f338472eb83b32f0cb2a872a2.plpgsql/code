@@ -1,0 +1,10 @@
+DECLARE
+    is_super boolean := _is_super($1);
+BEGIN
+    perform public.piggly_branch($PIGGLY$02c7004ba8bb2a0d$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$b7434a884db3670b$PIGGLY$, (is_super IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$b739b98bcd65749c$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$d000a474daf14fee$PIGGLY$);RETURN fail( $2 ) || E'\n' || diag( '    User ' || quote_ident($1) || ' does not exist') ;
+    END IF;
+    perform public.piggly_branch($PIGGLY$c6bc37403fd35c0f$PIGGLY$);RETURN ok( is_super, $2 );
+END;

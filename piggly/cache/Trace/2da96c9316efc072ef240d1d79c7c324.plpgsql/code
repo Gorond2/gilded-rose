@@ -1,0 +1,5 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$3691ac5d8c0fd70a$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$56df6e3330bfc0c2$PIGGLY$, (NOT $1)) THEN perform public.piggly_branch($PIGGLY$71428b65ba477f38$PIGGLY$);PERFORM _set('failed', _get('failed') + 1); END IF;
+    perform public.piggly_branch($PIGGLY$f714f4c728cfc1e4$PIGGLY$);RETURN nextval('__tresults___numb_seq');
+END;

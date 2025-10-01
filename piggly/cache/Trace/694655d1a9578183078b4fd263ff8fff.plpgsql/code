@@ -1,0 +1,15 @@
+DECLARE
+    want char = substring(LOWER($3) FROM 1 FOR 1);
+    have char := _get_context($1, $2);
+BEGIN
+    perform public.piggly_branch($PIGGLY$e4214e78481f2559$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$791ad23bcd064b49$PIGGLY$, (have IS NOT NULL)) THEN
+        perform public.piggly_branch($PIGGLY$88980dd558be62f1$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$c385155723798289$PIGGLY$);RETURN is( _expand_context(have), _expand_context(want), $4 );
+    END IF;
+
+    perform public.piggly_branch($PIGGLY$b856ca1850ddb08c$PIGGLY$);RETURN ok( false, $4 ) || E'\n' || diag(
+       '    Cast (' || quote_ident($1) || ' AS ' || quote_ident($2)
+      || ') does not exist'
+    );
+END;

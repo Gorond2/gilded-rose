@@ -1,0 +1,4 @@
+BEGIN
+    perform public.piggly_branch($PIGGLY$7f86c7fce7b3d424$PIGGLY$);
+    perform public.piggly_branch($PIGGLY$5eec7967490e8d67$PIGGLY$);RETURN ok( NOT _have_index( $1, $2, $3 ), $4 );
+END;

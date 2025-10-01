@@ -1,0 +1,18 @@
+DECLARE
+    actual_type TEXT := _get_dtype($1, $2, true);
+BEGIN
+    perform public.piggly_branch($PIGGLY$ae881b7b03e9d6f3$PIGGLY$);
+    IF public.piggly_cond($PIGGLY$42402b8b494a96e3$PIGGLY$, (actual_type IS NULL)) THEN
+        perform public.piggly_branch($PIGGLY$ecb685738e924d38$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$0e1ef50ae464d107$PIGGLY$);RETURN fail( $5 ) || E'\n' || diag (
+            '   Domain ' || quote_ident($1) || '.' || $2
+            || ' does not exist'
+        );
+    END IF;
+
+    IF public.piggly_cond($PIGGLY$e6d6f335ae6b9fb0$PIGGLY$, (quote_ident($3) = ANY(current_schemas(true)))) THEN
+        perform public.piggly_branch($PIGGLY$f59455d9228a0004$PIGGLY$);
+        perform public.piggly_branch($PIGGLY$9e1daa2211f5e386$PIGGLY$);RETURN is( actual_type, quote_ident($3) || '.' || _typename($4), $5);
+    END IF;
+    perform public.piggly_branch($PIGGLY$5c2ac18af92d431c$PIGGLY$);RETURN is( actual_type, _typename(quote_ident($3) || '.' || $4), $5);
+END;
